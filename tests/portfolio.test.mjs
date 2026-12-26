@@ -12,6 +12,7 @@ const routes = [
   '/work/',
   '/work/chairside/',
   '/work/kiosk/',
+  '/work/elva/',
   '/work/drh/',
 ];
 const read = (path) => readFileSync('dist' + path, 'utf8');
@@ -38,7 +39,7 @@ test('shared content and field notes', () => {
     assert.equal(read(path + 'index.html').match(/<article\b/g)?.length, 4);
   }
   assert.equal(read('/engineering/index.html').match(/<details\b/g)?.length, 3);
-  for (const name of ['Elva Chairside', 'Elva Kiosk', 'Dr. H']) {
+  for (const name of ['Elva Chairside', 'Elva', 'Dr. H']) {
     for (const path of ['/', '/work/', '/resume/'])
       assert.ok(read(path + 'index.html').includes(name));
   }
@@ -52,6 +53,8 @@ test('project cards follow the section heading level', () => {
     const cards =
       read(route + 'index.html').match(/<a class="card".*?<\/a>/gs) ?? [];
     assert.equal(cards.length, 3);
+    assert.ok(cards.some((card) => card.includes('href="/work/elva/"')));
+    assert.ok(!cards.some((card) => card.includes('/work/kiosk/')));
     for (const card of cards) assert.ok(card.includes('<h' + level + ' '));
   }
 });
@@ -59,6 +62,7 @@ test('project cards follow the section heading level', () => {
 test('case studies link to their official stores and full-size screenshots', () => {
   for (const [id, store, images] of [
     ['chairside', 'apps.apple.com', ['chairside.jpg']],
+    ['elva', 'apps.apple.com', ['elva-ai.jpg', 'elva-messages.jpg']],
     ['kiosk', 'apps.apple.com', ['kiosk.jpg']],
     ['drh', 'play.google.com', ['drh-glucose.png', 'drh-meals.png']],
   ]) {

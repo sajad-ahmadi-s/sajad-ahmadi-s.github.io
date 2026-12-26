@@ -228,6 +228,7 @@ p {
   place-items: center;
   isolation: isolate;
 }
+.art.elva,
 .art.kiosk {
   background: linear-gradient(135deg, #dbfff4, #7ad7c8);
 }

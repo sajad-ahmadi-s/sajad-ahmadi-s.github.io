@@ -24,5 +24,33 @@ const { id, hero } = Astro.props;
       <Tablet id="kiosk" back />
     </>
   )}
-  {id === 'drh' ? <GlucosePreview /> : <Tablet id={id} />}
+  {id === 'drh' ? (
+    <GlucosePreview />
+  ) : id === 'elva' ? (
+    <div class="elva-phone">
+      <img src="/apps/elva-ai.jpg" alt="" width="1290" height="2796" />
+    </div>
+  ) : (
+    <Tablet id={id} />
+  )}
 </div>
+
+<style>
+  .elva-phone {
+    /* Keep the entire phone inside the card, including the rotated corners. */
+    position: relative;
+    height: 87%;
+    aspect-ratio: 874 / 1860;
+    overflow: hidden;
+    border-radius: 13% / 6%;
+    transform: rotate(-6deg);
+    box-shadow: 3px 14px 24px #0b214d40;
+  }
+  .elva-phone img {
+    position: absolute;
+    width: calc(100% * 1290 / 874);
+    height: auto;
+    left: calc(-100% * 208 / 874);
+    top: calc(-100% * 800 / 1860);
+  }
+</style>

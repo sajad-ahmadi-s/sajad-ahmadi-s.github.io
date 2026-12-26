@@ -8,14 +8,17 @@ const { heading: Heading = 'h2' } = Astro.props;
 ---
 
 <div class="grid">
-  {projects.map(({ name, id, summary }) => (
-    <a class="card" href={'/work/' + id + '/'}>
-      <Device id={id} />
-      <Heading class="subheading">{name} ↗</Heading>
-      <p>{summary}</p>
-    </a>
-  ))}
+  {projects
+    .filter(({ id }) => id !== 'kiosk')
+    .map(({ name, id, summary }) => (
+      <a class="card" href={'/work/' + id + '/'}>
+        <Device id={id} />
+        <Heading class="subheading">{name} ↗</Heading>
+        <p>{summary}</p>
+      </a>
+    ))}
 </div>
 <p class="caption">
-  iPad screenshots from the App Store · Dr. H phone screenshot from Google Play
+  Elva Chairside and Elva screenshots from the App Store · Dr. H from Google
+  Play
 </p>

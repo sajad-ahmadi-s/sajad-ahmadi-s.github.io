@@ -1,0 +1,81 @@
+---
+const releases = [
+  {
+    id: 'astromind',
+    name: 'Astromind',
+    url: 'https://apps.apple.com/us/app/astromind-astrology-guidance/id6478280430',
+  },
+  {
+    id: 'adonis',
+    name: 'Adonis',
+    url: 'https://apps.apple.com/us/app/adonis-find-a-fit-pro-now/id6450552428',
+  },
+  {
+    id: 'adonis-pro',
+    name: 'Adonis Pro',
+    url: 'https://apps.apple.com/us/app/adonis-pro-find-new-clients/id6450552297',
+  },
+  {
+    id: 'vibes',
+    name: 'Vibes',
+    url: 'https://apps.apple.com/us/app/vibes-only/id1600518223',
+  },
+  {
+    id: 'irandokht',
+    name: 'Irandokht',
+    url: 'https://cafebazaar.ir/app/com.eadverx.irandokht5',
+  },
+];
+---
+
+<section>
+  <h2>More releases</h2>
+  <p>
+    <a class="link" href="/work/kiosk/">
+      Elva Kiosk · Patient check-in on iPad →
+    </a>
+  </p>
+  <div class="gallery">
+    {releases.map(({ id, name, url }) => (
+      <div>
+        <a href={`/apps/${id}.jpg`}>
+          <img
+            src={`/apps/${id}.jpg`}
+            alt={`View full-size ${name} store screenshot`}
+            loading="lazy"
+          />
+        </a>
+        <a class="link" href={url}>
+          {name} ↗
+        </a>
+      </div>
+    ))}
+  </div>
+  <p>Also released · WanderLuv</p>
+</section>
+<style>
+  section {
+    margin-top: 44px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 1 / 2;
+    object-fit: contain;
+    border-radius: 14px;
+    background: var(--panel);
+    display: block;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+</style>

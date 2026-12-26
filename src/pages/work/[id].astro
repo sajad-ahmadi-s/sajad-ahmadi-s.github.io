@@ -13,6 +13,16 @@ export function getStaticPaths() {
   }));
 }
 const { project, next, number } = Astro.props;
+const elva = project.id === 'elva';
+const screens = elva
+  ? [
+      ['elva-ai.jpg', 'Elva AI assistant with suggested practice questions'],
+      ['elva-messages.jpg', 'Elva patient text message inbox'],
+    ]
+  : [
+      ['drh-glucose.png', 'Dr. H glucose dashboard with a daily glucose chart'],
+      ['drh-meals.png', 'Dr. H meal journal with daily nutrition totals'],
+    ];
 ---
 
 <Site title={project.name} description={project.contribution}>
@@ -28,28 +38,24 @@ const { project, next, number } = Astro.props;
       <b>{project.tech}</b>
     </div>
     <div>
-      {project.id === 'drh' ? (
+      {project.id === 'drh' || elva ? (
         <>
           <div class="screens">
-            {['glucose', 'meals'].map((screen, i) => (
-              <a href={`/apps/drh-${screen}.png`}>
+            {screens.map(([file, alt]) => (
+              <a href={`/apps/${file}`}>
                 <img
-                  src={`/apps/drh-${screen}.png`}
-                  width="1080"
-                  height="1920"
-                  alt={
-                    i === 0
-                      ? 'Dr. H glucose dashboard with a daily glucose chart'
-                      : 'Dr. H meal journal with daily nutrition totals'
-                  }
+                  src={`/apps/${file}`}
+                  width={elva ? 1290 : 1080}
+                  height={elva ? 2796 : 1920}
+                  alt={alt}
                 />
               </a>
             ))}
           </div>
           <p class="caption">
-            Android screenshots ·{' '}
+            {elva ? 'iPhone' : 'Android'} screenshots ·{' '}
             <a class="link" href={project.store}>
-              Google Play ↗
+              {elva ? 'App Store' : 'Google Play'} ↗
             </a>
           </p>
         </>

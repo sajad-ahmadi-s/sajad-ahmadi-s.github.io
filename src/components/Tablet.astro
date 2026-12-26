@@ -1,7 +1,6 @@
 ---
-import type { projects } from '../portfolio';
 interface Props {
-  id: Exclude<(typeof projects)[number]['id'], 'drh'>;
+  id: 'chairside' | 'kiosk';
   back?: boolean;
 }
 const { id, back } = Astro.props;

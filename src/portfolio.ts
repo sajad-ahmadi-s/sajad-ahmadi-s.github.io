@@ -14,18 +14,18 @@ export const projects = [
     tech: 'Flutter · iOS · Speech recognition',
   },
   {
-    id: 'kiosk',
+    id: 'elva',
     store:
-      'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
-    name: 'Elva Kiosk',
-    summary: 'Multilingual patient check-in',
+      'https://apps.apple.com/us/app/elva-dental-office-assistant/id6754454737',
+    name: 'Elva',
+    summary: 'AI assistant and patient messaging',
     question:
-      'A patient checking in at a shared device needs to understand each step and enter insurance details accurately.',
+      'How can a dental team ask questions about the practice and keep up with patient messages between appointments?',
     contribution:
-      'I implemented multilingual patient check-in and insurance card text recognition for the Elva dental apps.',
+      'I worked on real-time messaging and AI chat, including replies, reactions, read receipts and attachments. Across the Elva apps, I also built shared chat and authentication packages.',
     perspective:
-      'The two features address different barriers. Language selection makes the instructions accessible. Optical character recognition can spare a patient from typing long identifiers from a card.',
-    tech: 'Flutter · Localization · OCR',
+      'A conversation with a patient and a conversation with an AI assistant can share a message composer. The app still needs to decide what happens after sending. A patient message may get a read receipt, while an assistant response may arrive in pieces.',
+    tech: 'Flutter · Real-time messaging · AI chat',
   },
   {
     id: 'drh',
@@ -40,6 +40,20 @@ export const projects = [
     perspective:
       'I used BLoC, APIs and local storage. A useful boundary in this kind of app is the difference between the reading a person is entering and the history already stored.',
     tech: 'Flutter · BLoC · Local storage',
+  },
+  {
+    id: 'kiosk',
+    store:
+      'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
+    name: 'Elva Kiosk',
+    summary: 'Multilingual patient check-in',
+    question:
+      'A patient checking in at a shared device needs to understand each step and enter insurance details accurately.',
+    contribution:
+      'I implemented multilingual patient check-in and insurance card text recognition for the Elva dental apps.',
+    perspective:
+      'The two features address different barriers. Language selection makes the instructions accessible. Optical character recognition can spare a patient from typing long identifiers from a card.',
+    tech: 'Flutter · Localization · OCR',
   },
 ] as const;
 export const jobs = [
