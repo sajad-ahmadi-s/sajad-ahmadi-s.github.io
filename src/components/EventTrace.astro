@@ -1,0 +1,59 @@
+---
+interface Props {
+  caption: string;
+  steps: [string, string][];
+}
+const { caption, steps } = Astro.props;
+---
+
+<figure>
+  <figcaption>{caption}</figcaption>
+  <ol>
+    {steps.map(([event, result]) => (
+      <li>
+        <strong>{event}</strong>
+        <span>{result}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  figure {
+    background: var(--panel);
+    border-radius: 18px;
+    margin: 28px 0;
+    padding: clamp(16px, 3vw, 28px);
+  }
+  figcaption {
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+  }
+  ol li {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  ol li:last-child {
+    padding-bottom: 0;
+  }
+  ol li strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 600px) {
+    ol li {
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+  }
+</style>

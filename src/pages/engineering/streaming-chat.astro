@@ -1,0 +1,114 @@
+---
+import EngineeringArticle from '../../layouts/EngineeringArticle.astro';
+import EventTrace from '../../components/EventTrace.astro';
+import { articles } from '../../engineering';
+---
+
+<EngineeringArticle article={articles[1]}>
+  <p>
+    Suppose an answer is halfway through “The next opening is…” when you switch
+    conversations. A moment later, the stream delivers “Thursday.” Which bubble
+    should get that word?
+  </p>
+  <p>
+    In the Flutter chat package I built for Elva and Elva Chairside, I have to
+    answer two questions in order.{' '}
+    <strong>Does this update belong to the current send?</strong> If it does,{' '}
+    <strong>which message should it update?</strong> The first question needs a
+    local sequence number. The second usually needs a message ID.
+  </p>
+  <h2>Listen before sending</h2>
+  <p>
+    The prompt goes out in an API request. The answer comes back over a separate
+    stream of server-sent events. If I wait for the request to finish before
+    subscribing, I risk missing the beginning of a fast reply.
+  </p>
+  <p>
+    Once the repository has a thread, it subscribes to that thread’s stream and
+    waits up to three seconds by default for a connection signal. Then it sends
+    the prompt. If the wait expires, the request still goes ahead. That bounds
+    the delay, but it leaves a window where the first event could be missed.
+  </p>
+  <h2>Append text once</h2>
+  <p>
+    I give each send its own buffer. The repository appends incoming fragments
+    and emits a snapshot containing the text so far, along with any cards and
+    actions. Connection signals and heartbeats stay out of the message list.
+  </p>
+  <EventTrace
+    caption="An example reply across two conversations"
+    steps={[
+      [
+        'Chat A · First fragment',
+        '“The next” creates a bubble with message ID 42.',
+      ],
+      [
+        'Chat A · Second fragment',
+        '“ opening is” extends the buffer. The UI replaces the contents of bubble 42 with “The next opening is”.',
+      ],
+      [
+        'Switch to chat B',
+        'Loading B advances the send sequence and cancels the subscription for A.',
+      ],
+      [
+        'Late result from A',
+        'Even if the completed answer “The next opening is Thursday” reaches the handler, its sequence is stale. Chat B stays unchanged.',
+      ],
+    ]}
+  />
+  <p>
+    If the UI appended the second snapshot, the reader would see “The nextThe
+    next opening is”. I use the same Dart function to merge both partial and
+    completed answers so the final event follows the same replacement rules.
+  </p>
+  <h2>What if the ID is missing?</h2>
+  <p>
+    The merge function works on a copy of the list and considers only incoming
+    assistant messages. The order of its checks matters.
+  </p>
+  <ul>
+    <li>
+      <strong>Explicit ID.</strong> Replace the matching row. If the ID is new,
+      append a row and stop looking.
+    </li>
+    <li>
+      <strong>No ID.</strong> Try the ID of the reply currently streaming.
+      Replace that row if it exists.
+    </li>
+    <li>
+      <strong>No match and no incoming ID.</strong> Replace the last row only if
+      it belongs to the assistant. Otherwise append.
+    </li>
+  </ul>
+  <p>
+    That last rule protects an earlier answer when the user has already asked
+    another question. It’s still a guess. If an anonymous reply later gains an
+    unfamiliar ID, the explicit ID wins and another row can appear. A stable ID
+    from the first event removes that ambiguity.
+  </p>
+  <h2>Retrying a failed prompt</h2>
+  <p>
+    The Cubit, which coordinates chat state in Flutter, adds the user’s message
+    immediately and blocks a second send while the first is active. On failure
+    it keeps the prompt for retry. If the last row is still the same user
+    message after trimming whitespace, retry reuses it. If a partial answer now
+    sits below it, that shortcut no longer applies.
+  </p>
+  <p>
+    This check only affects the local transcript. It can’t tell me whether the
+    server already processed the first request.
+  </p>
+  <h2>The tests I care about</h2>
+  <p>
+    One repository test starts with an older answer in the conversation and lets
+    the new request time out. The expected result is a failure. Returning the
+    previous answer would look convincing in the UI and answer the wrong
+    question.
+  </p>
+  <p>
+    Other tests exercise the merge rules and switch threads while a send is
+    pending. I like that the two failures can be reproduced independently. I can
+    test where a snapshot lands with a short list of messages, then test whether
+    it should reach that list at all by controlling when a reply arrives.
+  </p>
+</EngineeringArticle>

@@ -1,15 +1,31 @@
 ---
+import { articles } from '../engineering';
 import Site from '../layouts/Site.astro';
 import { notes } from '../portfolio';
 ---
 
 <Site
   narrow
-  title="Field notes"
-  label="Engineering / 03"
-  description="Three design decisions that come up in Flutter projects."
+  title="Engineering"
+  label="Writing / 03"
+  description="How I built voice input and streaming chat for Elva, plus field notes on Flutter architecture."
 >
-  <h1>Field notes</h1>
+  <h1>Engineering</h1>
+  <p class="lead">
+    Two implementation decisions from my work on Elva and Elva Chairside.
+  </p>
+  {articles.map((article) => (
+    <article>
+      <span class="label">{article.topic}</span>
+      <h2>
+        <a href={article.href}>
+          {article.title} <span aria-hidden="true">→</span>
+        </a>
+      </h2>
+      <p>{article.description}</p>
+    </article>
+  ))}
+  <h2>Field notes</h2>
   <p class="lead">Three design decisions that come up in Flutter projects.</p>
   {notes.map((note, i) => (
     <details open={i === 0}>
@@ -19,3 +35,20 @@ import { notes } from '../portfolio';
     </details>
   ))}
 </Site>
+<style>
+  article {
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  article h2 {
+    margin: 8px 0;
+    font-size: clamp(24px, 2.5vw, 32px);
+    text-wrap: balance;
+  }
+  article p {
+    margin-bottom: 0;
+  }
+  a span {
+    color: var(--accent);
+  }
+</style>

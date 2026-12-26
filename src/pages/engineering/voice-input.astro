@@ -1,0 +1,119 @@
+---
+import EngineeringArticle from '../../layouts/EngineeringArticle.astro';
+import EventTrace from '../../components/EventTrace.astro';
+import { articles } from '../../engineering';
+---
+
+<EngineeringArticle article={articles[0]}>
+  <p>
+    Imagine asking Elva, “What’s on my schedule tomorrow?” You pause after
+    “schedule.” The microphone is still on, the recognizer has produced a
+    perfectly reasonable question, and one more word will change the answer.
+  </p>
+  <p>
+    I had to decide how long to wait. I also had to decide which part of the app
+    should make that call. I built the iOS voice plugin used by Elva and Elva
+    Chairside, and worked on the hands-free chat flow in Flutter. The
+    distinction that helped me was between{' '}
+    <strong>finishing audio capture</strong> and{' '}
+    <strong>committing a message</strong>.
+  </p>
+  <h2>What the plugin knows</h2>
+  <p>
+    The plugin exposes commands through a Flutter method channel and reports
+    events through an event channel. Opening the microphone checks both
+    microphone and speech recognition permission. On iOS, I prepare the audio
+    session and check that the input has a usable sample rate and channel count
+    before passing buffers from <code>AVAudioEngine</code> to the speech
+    recognizer.
+  </p>
+  <p>
+    There are two ways out of that recording. On a normal stop, I remove the
+    input tap, end the audio request and ask the recognition task to finish. The
+    plugin can report that listening stopped while the recognizer is still
+    working on the last words. On cancellation, I cancel the task and clear its
+    identity. A late callback has to match the current task before it can
+    publish anything.
+  </p>
+  <h2>How long should the app wait?</h2>
+  <p>
+    In Elva’s hands-free chat, every accepted, nonempty partial transcript
+    replaces the previous draft and restarts a 1.1-second timer. I normalize
+    whitespace and apply the same speech corrections to partial and final text.
+    The timer measures <strong>time since the last transcript update</strong>.
+    It never inspects microphone volume.
+  </p>
+  <EventTrace
+    caption="One question, four updates"
+    steps={[
+      [
+        '0.00 s · Partial',
+        '“What’s” starts the timer. One word alone won’t pass the send rule.',
+      ],
+      [
+        '0.45 s · Partial',
+        '“What’s on my schedule” replaces the draft. The new deadline is 1.55 s.',
+      ],
+      [
+        '1.20 s · Partial',
+        '“Tomorrow” arrives as part of the revised sentence. The deadline moves to 2.30 s.',
+      ],
+      [
+        '1.35 s · Final',
+        'The recognizer confirms the question. Flutter checks it immediately and queues it for chat.',
+      ],
+    ]}
+  />
+  <p>
+    Those times are an example. The cutoffs are real. If the timer fires with
+    fewer than two words, the app waits. A final transcript or a
+    listening-stopped event with buffered text can trigger an immediate check.
+    That skips the wait, but a one-word answer still falls short. For an active
+    voice turn, the app asks for more input and resumes listening.
+  </p>
+  <p>
+    There’s a cost. A short “yes” can be a complete answer. And if the
+    recognizer pauses long enough after “schedule,” the app can send the
+    question before “tomorrow” arrives. The threshold is a product choice I keep
+    in Flutter so it can change independently of the microphone code.
+  </p>
+  <h2>What if the user cancels?</h2>
+  <p>
+    Several signals can ask Flutter to send the same draft. The Cubit that
+    coordinates voice input in Flutter tracks whether a send is already being
+    prepared and uses a counter to identify the current attempt. Cancelling a
+    voice turn advances that counter and clears the draft. Before publishing
+    pending text, the Cubit checks that the attempt is still current.
+  </p>
+  <p>
+    A listener hands the pending text to chat. While chat waits for the
+    assistant or plays its response, Flutter ignores incoming transcripts. That
+    last check matters in a voice interface where the speaker and microphone
+    share the same room.
+  </p>
+  <h2>The handoff I changed on iOS</h2>
+  <p>
+    My first audio-session implementation could return early if the session was
+    already active. That flag only told me what the plugin had done earlier.
+    Another playback path could have changed the shared session since then.
+  </p>
+  <p>
+    I changed the plugin to reapply its audio configuration before listening and
+    before native speech synthesis. Both paths use <code>playAndRecord</code>{' '}
+    with <code>voiceChat</code> mode. This adds work at each handoff, but makes
+    the next operation’s requirements explicit.
+  </p>
+  <h2>What I test</h2>
+  <p>
+    The Dart tests cover the two-word minimum, normalization, and a final
+    transcript becoming pending text. Separate Cubit tests deliver transcript
+    events while the assistant is answering or speaking and check that they
+    don’t become a new prompt.
+  </p>
+  <p>
+    For a device check, I’d add a deliberate pause before the last word,
+    interrupt playback, and immediately start another question. I’d check
+    whether a transcript from the previous task appears in the new turn and
+    whether an old draft reaches chat after cancellation.
+  </p>
+</EngineeringArticle>

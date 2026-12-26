@@ -7,6 +7,8 @@ const routes = [
   '/experience/',
   '/about/',
   '/engineering/',
+  '/engineering/voice-input/',
+  '/engineering/streaming-chat/',
   '/contact/',
   '/resume/',
   '/work/',
@@ -140,4 +142,17 @@ test('all secondary releases have entries and Kiosk stays accessible', () => {
   ])
     assert.ok(html.includes('>' + name + '</h3>'));
   assert.ok(html.includes('href="/work/kiosk/"'));
+});
+
+test('engineering index and articles link to each other', () => {
+  const index = read('/engineering/index.html');
+  const pages = ['/engineering/voice-input/', '/engineering/streaming-chat/'];
+  for (const [i, path] of pages.entries()) {
+    const page = read(path + 'index.html');
+    assert.ok(index.includes('href="' + path + '"'));
+    assert.ok(page.includes('href="' + pages[1 - i] + '"'));
+    assert.ok(page.includes('href="/engineering/"'));
+    assert.match(page, /<figcaption\b/);
+    assert.match(page, /<ol\b/);
+  }
 });

@@ -1,10 +1,11 @@
 # Portfolio architecture
 
-Astro builds eleven static HTML pages with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
+Astro builds thirteen static HTML pages with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
 
 ## Content and routes
 
 - src/portfolio.ts holds project records, job history, engineering notes, release names, skills, the introduction, and contact links. Page-specific copy lives alongside the markup.
+- src/engineering.ts holds article titles, topics, descriptions, and links. The pages under src/pages/engineering/ use EngineeringArticle.astro for navigation and EventTrace.astro for illustrative timelines. The engineering index retains the original field notes.
 - src/pages/ defines the home, experience, engineering, about, contact, résumé, and work pages. The work/[id].astro route builds one page per project and cycles to the next project in source order.
 - The home page maps the prototype’s legacy fragments to static routes. Extend this mapping when migrating another fragment. Keep project IDs stable.
 - src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The Dr. H case study shows the glucose dashboard and meal journal from Google Play. The landscape iPad images in public/apps/ are the recording and check-in screenshots from the Apple listings linked in src/portfolio.ts. Tablet.astro frames their screen area with CSS. Check the crop when updating either image. Selected Work features Chairside, Elva and Dr. H. Kiosk remains in the homepage hero and has its own case study. Elva uses iPhone screenshots from the App Store. ReleaseGallery.astro links other releases to their store listings and full-size images.
