@@ -448,6 +448,10 @@ main:focus {
   .subheading {
     font-size: 13pt;
   }
+  p,
+  .lead {
+    max-width: none;
+  }
   p {
     margin: 5px 0;
   }

@@ -21,8 +21,9 @@ const next = articles.find((item) => item.href !== article.href)!;
     <slot />
   </article>
   <aside>
-    <a class="link" href="/work/elva/">
-      Explore the Elva case study →
+    <a class="link" href={`/work/${article.project}/`}>
+      Explore the {article.project === 'chairside' ? 'Elva Chairside' : 'Elva'}{' '}
+      case study →
     </a>
     <a class="link" href={next.href}>
       Read next · {next.title} →

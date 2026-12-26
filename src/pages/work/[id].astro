@@ -1,4 +1,5 @@
 ---
+import { articles } from '../../engineering';
 import Site from '../../layouts/Site.astro';
 import Device from '../../components/Device.astro';
 import { projects } from '../../portfolio';
@@ -13,6 +14,7 @@ export function getStaticPaths() {
   }));
 }
 const { project, next, number } = Astro.props;
+const article = articles.find((item) => item.project === project.id);
 const elva = project.id === 'elva';
 const screens = elva
   ? [
@@ -118,6 +120,11 @@ const screens = elva
     <div>
       <h3>{project.topic}</h3>
       <p>{project.perspective}</p>
+      {article && (
+        <a class="link" href={article.href}>
+          {article.title} →
+        </a>
+      )}
     </div>
   </section>
   <div class="next">

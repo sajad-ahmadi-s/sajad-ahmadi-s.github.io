@@ -88,6 +88,8 @@ export const projects = [
     tech: 'Flutter · Localization · OCR',
   },
 ] as const;
+export const languages =
+  'English (professional working proficiency) · Japanese (studying toward JLPT N4)';
 export const jobs = [
   {
     date: 'Feb 2025 – Present',
@@ -116,6 +118,7 @@ export const jobs = [
     highlights: [
       'Served as the sole Flutter developer on Irandokht, from requirements and API integration to production fixes and releases.',
       'Built maps, scanning, real-time communication, notifications and media playback.',
+      'Worked concurrently at Soshians and Arsam Vandad from March to August 2022 with both companies’ agreement.',
     ],
   },
   {

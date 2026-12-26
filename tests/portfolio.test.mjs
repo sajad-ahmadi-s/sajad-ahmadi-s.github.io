@@ -213,3 +213,34 @@ test('inline portfolio images use generated WebP files', () => {
     readFileSync('public/Sajad_Ahmadi_Resume.pdf'),
   );
 });
+
+test('homepage and case studies lead to the related engineering articles', () => {
+  for (const [project, slug] of [
+    ['chairside', 'voice-input'],
+    ['elva', 'streaming-chat'],
+  ]) {
+    const article = '/engineering/' + slug + '/';
+    const work = '/work/' + project + '/';
+    for (const path of ['/', work])
+      assert.ok(read(path + 'index.html').includes('href="' + article + '"'));
+    assert.ok(read(article + 'index.html').includes('href="' + work + '"'));
+  }
+});
+test('published qualifications and employment dates match across pages', () => {
+  for (const path of ['about', 'resume']) {
+    const html = read('/' + path + '/index.html');
+    assert.match(html, /English \(professional working proficiency\)/);
+    assert.match(html, /Japanese \(studying toward JLPT N4\)/);
+  }
+  for (const path of ['experience', 'resume'])
+    assert.match(
+      read('/' + path + '/index.html'),
+      /March to August 2022 with both companies/,
+    );
+  const resume = read('/resume/index.html');
+  assert.ok(resume.includes('href="https://sajad-ahmadi-s.github.io/"'));
+  assert.match(
+    resume,
+    /Open to remote work and relocation with visa sponsorship/,
+  );
+});

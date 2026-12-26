@@ -3,7 +3,7 @@ import DownloadCV from '../components/DownloadCV.astro';
 import Site from '../layouts/Site.astro';
 import Timeline from '../components/Timeline.astro';
 import Releases from '../components/Releases.astro';
-import { intro, email, github, skills } from '../portfolio';
+import { intro, email, github, skills, languages } from '../portfolio';
 ---
 
 <Site
@@ -16,7 +16,9 @@ import { intro, email, github, skills } from '../portfolio';
     Iran · <a href={'mailto:' + email}>{email}</a> ·{' '}
     <a href={github}>{github.slice(8)}</a>
     <br />
-    Open to relocation with visa sponsorship
+    <a href={Astro.site?.href}>{Astro.site?.hostname}</a>
+    <br />
+    Open to remote work and relocation with visa sponsorship
   </p>
   <p class="lead">{intro}</p>
   <div class="actions">
@@ -29,6 +31,10 @@ import { intro, email, github, skills } from '../portfolio';
   <p>
     <b>Skills</b>
     {'　' + skills}
+  </p>
+  <p>
+    <b>Languages</b>
+    {'　' + languages}
   </p>
   <script>
     document

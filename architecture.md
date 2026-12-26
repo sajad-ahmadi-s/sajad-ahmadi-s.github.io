@@ -5,7 +5,7 @@ Astro builds thirteen public pages and a static 404.html with strict TypeScript.
 ## Content and routes
 
 - src/portfolio.ts holds project records, job history, engineering notes, release names, skills, the introduction, and contact links. Page-specific copy lives alongside the markup.
-- src/engineering.ts holds article titles, topics, descriptions, and links. The pages under src/pages/engineering/ use EngineeringArticle.astro for navigation and EventTrace.astro for illustrative timelines. The engineering index retains the original field notes.
+- src/engineering.ts holds article titles, topics, descriptions, links, and related project IDs. The homepage, case studies and articles share these records. The pages under src/pages/engineering/ use EngineeringArticle.astro for navigation and EventTrace.astro for illustrative timelines. The engineering index retains the original field notes.
 - src/pages/ defines the home, experience, engineering, about, contact, résumé, and work pages. The work/[id].astro route builds one page per project and cycles to the next project in source order.
 - The home page maps the prototype’s legacy fragments to static routes. Extend this mapping when migrating another fragment. Keep project IDs stable.
 - src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The Dr. H case study shows the glucose dashboard and meal journal from Google Play. The landscape iPad images in public/apps/ are the recording and check-in screenshots from the Apple listings linked in src/portfolio.ts. Tablet.astro frames their screen area with CSS. Check the crop when updating either image. Selected Work features Chairside, Elva and Dr. H. Kiosk remains in the homepage hero and has its own case study. Elva uses iPhone screenshots from the App Store. ReleaseGallery.astro links other releases to their store listings and full-size images.
@@ -16,11 +16,11 @@ src/layouts/Site.astro supplies the language, title, description, canonical URL,
 
 src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Tablet.astro screenshots, paired phone screenshots, and an SVG waveform for the homepage, project cards, and case studies.
 
-CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. The compact menu uses a disclosure button at widths up to 960px. Navigation stays visible when JavaScript is unavailable. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the original public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
+CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. The compact menu uses a disclosure button at widths up to 960px. Navigation stays visible when JavaScript is unavailable. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the portfolio copy at public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
 
 The shared layout uses public/social.png for link previews. Person structured data references the existing GitHub profile. Engineering articles use TechArticle with the same author. The 404 page omits canonical and social tags and requests no indexing.
 
-Before development and production builds, scripts/images.mjs creates WebP files in public/previews/ using Sharp. Keep the original screenshots in public/apps/ for full-size links. The CV download suggests a descriptive filename and serves the unchanged PDF.
+Before development and production builds, scripts/images.mjs creates WebP files in public/previews/ using Sharp. Keep the original screenshots in public/apps/ for full-size links. The CV download suggests a descriptive filename and serves the PDF directly. Keep its languages, availability, and employment dates in sync with the site. WanderLuv remains listed without a store link.
 
 ## Local development
 
