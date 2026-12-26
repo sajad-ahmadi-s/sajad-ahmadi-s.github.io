@@ -1,6 +1,8 @@
 export const projects = [
   {
     id: 'chairside',
+    store:
+      'https://apps.apple.com/us/app/elva-chairside-dental-notes/id6777643455?platform=ipad',
     name: 'Elva Chairside',
     summary: 'Visit recording and transcription',
     question:
@@ -13,6 +15,8 @@ export const projects = [
   },
   {
     id: 'kiosk',
+    store:
+      'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
     name: 'Elva Kiosk',
     summary: 'Multilingual patient check-in',
     question:
@@ -25,6 +29,8 @@ export const projects = [
   },
   {
     id: 'drh',
+    store:
+      'https://play.google.com/store/apps/details?id=university.mydiet.com.mydiet',
     name: 'Dr. H',
     summary: 'Diabetes tracking and meal planning',
     question:

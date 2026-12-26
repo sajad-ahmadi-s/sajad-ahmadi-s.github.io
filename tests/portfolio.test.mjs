@@ -25,7 +25,11 @@ for (const route of routes) {
     assert.match(html, /<meta name="description" content="[^"]+"/);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     for (const [, href] of html.matchAll(/<a\b[^>]* href="(\/[^"]*)"/g)) {
-      assert.ok(routes.includes(href), 'Missing page ' + href);
+      if (href.startsWith('/apps/')) {
+        assert.ok(readFileSync('dist' + href).length > 0);
+      } else {
+        assert.ok(routes.includes(href), 'Missing page ' + href);
+      }
     }
   });
 }
@@ -49,5 +53,18 @@ test('project cards follow the section heading level', () => {
       read(route + 'index.html').match(/<a class="card".*?<\/a>/gs) ?? [];
     assert.equal(cards.length, 3);
     for (const card of cards) assert.ok(card.includes('<h' + level + ' '));
+  }
+});
+
+test('case studies link to their official stores and full-size screenshots', () => {
+  for (const [id, store, images] of [
+    ['chairside', 'apps.apple.com', ['chairside.jpg']],
+    ['kiosk', 'apps.apple.com', ['kiosk.jpg']],
+    ['drh', 'play.google.com', ['drh-glucose.png', 'drh-meals.png']],
+  ]) {
+    const page = read('/work/' + id + '/index.html');
+    assert.ok(page.includes('href="https://' + store + '/'));
+    for (const file of images)
+      assert.ok(page.includes('href="/apps/' + file + '"'));
   }
 });

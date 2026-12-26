@@ -235,7 +235,8 @@ p {
   background: linear-gradient(135deg, #ffefdb, #ffb987);
 }
 .hero .art {
-  height: 440px;
+  height: auto;
+  aspect-ratio: 1.2;
   background: radial-gradient(ellipse, #538dff52, transparent 70%);
   overflow: visible;
 }
@@ -246,79 +247,6 @@ p {
   color: var(--accent);
   opacity: 0.56;
   z-index: -1;
-}
-.phone {
-  position: absolute;
-  top: 14%;
-  width: 208px;
-  height: 404px;
-  padding: 49px 13px 14px;
-  border: 7px solid #12151c;
-  outline: 2px solid #8891a3;
-  background: #f7f9ff;
-  border-radius: 34px;
-  box-shadow: 3px 19px 28px #0b214d40;
-  transform: rotate(-7deg);
-  font-size: 12px;
-  line-height: 1.4;
-}
-.phone:before {
-  content: '';
-  position: absolute;
-  top: 10px;
-  left: 33%;
-  width: 34%;
-  height: 15px;
-  background: #10141b;
-  border-radius: 20px;
-}
-.phone strong {
-  font-size: 20px;
-  letter-spacing: -0.8px;
-  display: block;
-}
-.phone section {
-  padding: 11px;
-  background: white;
-  border-radius: 13px;
-  margin: 9px 0;
-  box-shadow: 0 4px 11px #1220480a;
-}
-.phone svg {
-  width: 100%;
-  display: block;
-}
-.phone em {
-  background: #215bfc;
-  color: white;
-  display: block;
-  text-align: center;
-  padding: 9px;
-  border-radius: 12px;
-  font-style: normal;
-  font-weight: 600;
-}
-.hero .phone {
-  top: 6%;
-  left: calc(50% - 160px);
-  transform: rotate(-9deg);
-}
-.hero .back {
-  left: calc(50% - 24px);
-  transform: rotate(10deg) scale(0.93);
-  top: 9%;
-}
-.kiosk .phone {
-  width: 258px;
-  transform: rotate(6deg);
-  border-radius: 20px;
-  padding-top: 27px;
-}
-.kiosk .phone:before {
-  display: none;
-}
-.drh .phone {
-  transform: rotate(8deg);
 }
 .row {
   align-items: flex-start;
@@ -368,15 +296,9 @@ main:focus {
     gap: 8px;
     flex-wrap: wrap;
   }
-  .hero .art {
-    transform: scale(0.82);
-  }
+
   .grid {
     gap: 12px;
-  }
-  .card .phone {
-    scale: 0.8;
-    transform-origin: top;
   }
   .hero h1 {
     font-size: 5.9vw;
@@ -395,17 +317,8 @@ main:focus {
     padding: 34px 0 50px;
   }
   .hero .art {
-    height: 360px;
-    transform: none;
-    overflow: hidden;
-  }
-  .hero .phone {
-    scale: 0.78;
-    transform-origin: center top;
-    left: calc(50% - 152px);
-  }
-  .hero .back {
-    left: calc(50% - 55px);
+    max-width: 500px;
+    margin: auto;
   }
   .title {
     margin-top: 32px;
@@ -434,9 +347,6 @@ main:focus {
   }
   .title a {
     font-size: 14px;
-  }
-  .card .phone {
-    scale: 1;
   }
 }
 @media print {

@@ -1,0 +1,55 @@
+---
+import type { projects } from '../portfolio';
+interface Props {
+  id: Exclude<(typeof projects)[number]['id'], 'drh'>;
+  back?: boolean;
+}
+const { id, back } = Astro.props;
+---
+
+<div class:list={['tablet', { back }]}>
+  <img src={`/apps/${id}.jpg`} width="2048" height="1535" alt="" />
+</div>
+<style>
+  /* Keep the original iPad bezel. The 1652 × 1154 frame starts at (198, 358) in both store images. */
+  .tablet {
+    width: 86%;
+    max-width: 406px;
+    aspect-ratio: 1652 / 1154;
+    position: relative;
+    overflow: hidden;
+    border-radius: 3% / 4.3%;
+    background: #14171a;
+    box-shadow:
+      0 0 0 1px #8a929f,
+      0 12px 22px #10254c40;
+  }
+  img {
+    position: absolute;
+    width: calc(100% * 2048 / 1652);
+    height: auto;
+    left: calc(-100% * 198 / 1652);
+    top: calc(-100% * 358 / 1154);
+  }
+  :global(.card) .tablet {
+    transform: rotate(-5deg);
+    max-width: 278px;
+  }
+  :global(.card .kiosk) .tablet {
+    transform: rotate(5deg);
+  }
+  :global(.hero) .tablet {
+    position: absolute;
+    width: 75%;
+    left: 3%;
+    bottom: 9%;
+    transform: rotate(-7deg);
+  }
+  :global(.hero) .back {
+    left: auto;
+    right: 3%;
+    bottom: auto;
+    top: 8%;
+    transform: rotate(7deg);
+  }
+</style>

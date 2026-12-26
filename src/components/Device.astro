@@ -1,5 +1,6 @@
 ---
-import Phone from './Phone.astro';
+import Tablet from './Tablet.astro';
+import GlucosePreview from './GlucosePreview.astro';
 import type { projects } from '../portfolio';
 interface Props {
   id: (typeof projects)[number]['id'];
@@ -20,8 +21,8 @@ const { id, hero } = Astro.props;
           />
         ))}
       </svg>
-      <Phone id="kiosk" back />
+      <Tablet id="kiosk" back />
     </>
   )}
-  <Phone id={id} />
+  {id === 'drh' ? <GlucosePreview /> : <Tablet id={id} />}
 </div>

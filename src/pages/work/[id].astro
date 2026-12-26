@@ -28,8 +28,60 @@ const { project, next, number } = Astro.props;
       <b>{project.tech}</b>
     </div>
     <div>
-      <Device id={project.id} />
-      <p class="caption">Concept illustration · Fictional data</p>
+      {project.id === 'drh' ? (
+        <>
+          <div class="screens">
+            {['glucose', 'meals'].map((screen, i) => (
+              <a href={`/apps/drh-${screen}.png`}>
+                <img
+                  src={`/apps/drh-${screen}.png`}
+                  width="1080"
+                  height="1920"
+                  alt={
+                    i === 0
+                      ? 'Dr. H glucose dashboard with a daily glucose chart'
+                      : 'Dr. H meal journal with daily nutrition totals'
+                  }
+                />
+              </a>
+            ))}
+          </div>
+          <p class="caption">
+            Android screenshots ·{' '}
+            <a class="link" href={project.store}>
+              Google Play ↗
+            </a>
+          </p>
+        </>
+      ) : (
+        <>
+          <a
+            class="screenshot"
+            href={`/apps/${project.id}.jpg`}
+            aria-label={`Open full-size ${project.name} iPad screenshot`}
+          >
+            <Device id={project.id} />
+          </a>
+          <p class="caption">
+            iPad screenshot ·{' '}
+            <a class="link" href={project.store}>
+              App Store ↗
+            </a>
+            {project.id === 'chairside' && (
+              <>
+                {' '}
+                ·{' '}
+                <a
+                  class="link"
+                  href="https://chairside.elva.ai/voice-recording/"
+                >
+                  Try recording prototype ↗
+                </a>
+              </>
+            )}
+          </p>
+        </>
+      )}
     </div>
   </div>
   <div class="body">
@@ -42,3 +94,28 @@ const { project, next, number } = Astro.props;
     </a>
   </div>
 </Site>
+
+<style>
+  .screens {
+    display: flex;
+    justify-content: center;
+    gap: 4%;
+  }
+  .screens a {
+    width: min(48%, 210px);
+  }
+  .screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+  @media (max-width: 760px) {
+    .screens {
+      margin-top: 25px;
+    }
+  }
+  .screenshot {
+    display: block;
+  }
+</style>

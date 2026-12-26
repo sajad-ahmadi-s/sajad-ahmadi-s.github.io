@@ -7,13 +7,13 @@ Astro builds ten static HTML pages with strict TypeScript. GitHub Pages serves t
 - src/portfolio.ts holds project records, job history, engineering notes, release names, skills, the introduction, and contact links. Page-specific copy lives alongside the markup.
 - src/pages/ defines the home, experience, engineering, about, contact, résumé, and work pages. The work/[id].astro route builds one page per project and cycles to the next project in source order.
 - The home page maps the prototype’s legacy fragments to static routes. Extend this mapping when migrating another fragment. Keep project IDs stable.
-- src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The device screens use fictional data.
+- src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The Dr. H case study shows the glucose dashboard and meal journal from Google Play. The landscape iPad images in public/apps/ are the recording and check-in screenshots from the Apple listings linked in src/portfolio.ts. Tablet.astro frames their screen area with CSS. Check the crop when updating either image.
 
 ## Rendering and accessibility
 
 src/layouts/Site.astro supplies the language, title, description, canonical URL, social metadata, skip link, navigation, theme switch, and footer. Astro generates a sitemap. Keep astro.config.mjs, public/robots.txt, and the canonical URL checks in sync if the hostname changes.
 
-src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Phone.astro screens and an SVG waveform for the homepage, project cards, and case studies.
+src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Tablet.astro screenshots, a GlucosePreview.astro phone screenshot, and an SVG waveform for the homepage, project cards, and case studies.
 
 CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. Links, field notes, and page content work without JavaScript. The résumé uses the browser print dialog.
 
