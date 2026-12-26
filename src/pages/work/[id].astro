@@ -55,7 +55,7 @@ const screens = elva
             {screens.map(([file, alt]) => (
               <a href={`/apps/${file}`}>
                 <img
-                  src={`/apps/${file}`}
+                  src={`/previews/${file.split('.')[0]}.webp`}
                   width={elva ? 1290 : 1080}
                   height={elva ? 2796 : 1920}
                   alt={alt}

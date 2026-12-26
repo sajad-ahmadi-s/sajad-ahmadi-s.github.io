@@ -126,7 +126,9 @@ test('project cards show the stack and both phone screenshots', () => {
       'drh-glucose.png',
       'drh-meals.png',
     ])
-      assert.ok(html.includes('src="/apps/' + file + '"'));
+      assert.ok(
+        html.includes('src="/previews/' + file.split('.')[0] + '.webp"'),
+      );
     assert.equal(html.match(/class="tech"/g)?.length, 3);
   }
 });
@@ -155,4 +157,59 @@ test('engineering index and articles link to each other', () => {
     assert.match(page, /<figcaption\b/);
     assert.match(page, /<ol\b/);
   }
+});
+
+test('sharing metadata identifies Sajad and credits article authorship', () => {
+  const card = readFileSync('dist/social.png');
+  assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630]);
+  for (const path of routes) {
+    const html = read(path + 'index.html');
+    assert.ok(
+      html.includes(
+        'property="og:image" content="https://sajad-ahmadi-s.github.io/social.png"',
+      ),
+    );
+    assert.ok(
+      html.includes('name="twitter:card" content="summary_large_image"'),
+    );
+    const data = JSON.parse(
+      html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1],
+    );
+    const article =
+      path.startsWith('/engineering/') && path !== '/engineering/';
+    assert.equal(data['@type'], article ? 'TechArticle' : 'Person');
+    const person = article ? data.author : data;
+    assert.equal(person.name, 'Sajad Ahmadi');
+    assert.equal(person.jobTitle, 'Senior Mobile Engineer');
+    assert.deepEqual(person.sameAs, ['https://github.com/sajad-ahmadi-s']);
+  }
+});
+
+test('404 page offers recovery links and stays outside the sitemap', () => {
+  const html = read('/404.html');
+  assert.ok(html.includes('name="robots" content="noindex"'));
+  assert.ok(html.includes('href="/work/"') && html.includes('href="/"'));
+  assert.ok(!sitemap.includes('/404'));
+});
+test('inline portfolio images use generated WebP files', () => {
+  const files = new Set();
+  for (const path of routes) {
+    for (const [, src] of read(path + 'index.html').matchAll(
+      /<img\b[^>]*src="([^"]+)"/g,
+    )) {
+      assert.match(src, /^\/previews\/.+\.webp$/);
+      assert.equal(readFileSync('dist' + src).toString('ascii', 8, 12), 'WEBP');
+      files.add(src);
+    }
+  }
+  assert.equal(files.size, 12);
+  assert.ok(
+    read('/index.html').includes(
+      'download="Sajad-Ahmadi-Senior-Mobile-Engineer-Resume.pdf"',
+    ),
+  );
+  assert.deepEqual(
+    readFileSync('dist/Sajad_Ahmadi_Resume.pdf'),
+    readFileSync('public/Sajad_Ahmadi_Resume.pdf'),
+  );
 });

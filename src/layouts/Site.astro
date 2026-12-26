@@ -6,13 +6,35 @@ interface Props {
   description: string;
   label?: string;
   narrow?: boolean;
+  missing?: boolean;
+  article?: boolean;
 }
-const { title, description, label, narrow } = Astro.props;
+const { title, description, label, narrow, missing, article } = Astro.props;
 const fullTitle =
   title === 'Senior Mobile Engineer'
     ? 'Sajad Ahmadi · ' + title
     : title + ' · Sajad Ahmadi';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/social.png', Astro.site);
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#sajad-ahmadi', Astro.site).href,
+  name: 'Sajad Ahmadi',
+  jobTitle: 'Senior Mobile Engineer',
+  url: Astro.site?.href,
+  image: new URL('/previews/profile.webp', Astro.site).href,
+  sameAs: [github],
+};
+const schema = article
+  ? {
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: canonical,
+      image,
+      author: person,
+    }
+  : person;
 ---
 
 <!doctype html>
@@ -22,12 +44,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {missing ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <link rel="icon" href="/icon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!missing && (
+      <>
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            ...schema,
+          }).replaceAll('<', '\\u003c')}
+        />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
+        <meta property="og:site_name" content="Sajad Ahmadi" />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Sajad Ahmadi, Senior Mobile Engineer. Flutter, iOS and Android."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
     <script is:inline>
       try {
         const saved = localStorage.getItem('portfolioDark');

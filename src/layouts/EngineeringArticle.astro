@@ -8,7 +8,7 @@ const { article } = Astro.props;
 const next = articles.find((item) => item.href !== article.href)!;
 ---
 
-<Site title={article.title} description={article.description} narrow>
+<Site article title={article.title} description={article.description} narrow>
   <a class="link" href="/engineering/">
     ← Engineering
   </a>

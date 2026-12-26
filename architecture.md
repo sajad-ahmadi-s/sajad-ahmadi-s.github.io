@@ -1,6 +1,6 @@
 # Portfolio architecture
 
-Astro builds thirteen static HTML pages with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
+Astro builds thirteen public pages and a static 404.html with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
 
 ## Content and routes
 
@@ -18,9 +18,15 @@ src/styles/global.css defines the palette, typography, shared layouts, focus ind
 
 CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. The compact menu uses a disclosure button at widths up to 960px. Navigation stays visible when JavaScript is unavailable. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the original public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
 
+The shared layout uses public/social.png for link previews. Person structured data references the existing GitHub profile. Engineering articles use TechArticle with the same author. The 404 page omits canonical and social tags and requests no indexing.
+
+Before development and production builds, scripts/images.mjs creates WebP files in public/previews/ using Sharp. Keep the original screenshots in public/apps/ for full-size links. The CV download suggests a descriptive filename and serves the unchanged PDF.
+
 ## Local development
 
 Use Node 26. Install with `npm ci` and start development with `npm run dev`. Run `npm test` for Astro diagnostics, a production build, and Node tests of the generated HTML and sitemap. Run `npm run preview` to inspect dist/ in a browser.
+
+Run `npm run check:stores` after building to check the published store URLs in the generated work pages. The separate stores.yml workflow checks HTTP reachability weekly or on manual request. Review failures for temporary outages or regional restrictions before changing a listing.
 
 ## Deployment
 

@@ -29,7 +29,11 @@ const { id, hero } = Astro.props;
         ? ['elva-ai.jpg', 'elva-messages.jpg']
         : ['drh-glucose.png', 'drh-meals.png']
       ).map((file) => (
-        <img src={`/apps/${file}`} alt="" loading="lazy" />
+        <img
+          src={`/previews/${file.split('.')[0]}.webp`}
+          alt=""
+          loading="lazy"
+        />
       ))}
     </div>
   ) : (
