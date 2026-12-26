@@ -286,13 +286,52 @@ details {
 main:focus {
   outline: none;
 }
+#menu,
+#menu .close,
+#menu[aria-expanded='true'] .bars {
+  display: none;
+}
+#menu[aria-expanded='true'] .close {
+  display: block;
+}
 @media (max-width: 960px) {
-  .resume-link {
-    margin-left: auto;
-  }
   header {
+    padding: 14px 0;
     flex-wrap: wrap;
     gap: 12px;
+  }
+  #menu:not([hidden]),
+  #theme:not([hidden]) {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  #menu {
+    order: 2;
+  }
+  #menu:not([hidden])[aria-expanded='false'] + nav {
+    display: none;
+  }
+  #menu:not([hidden]) + nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    font-size: 16px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    border-top: 1px solid var(--line);
+  }
+  .resume-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
   }
   nav {
     order: 3;
@@ -315,6 +354,16 @@ main:focus {
   .grid {
     display: block;
   }
+  header {
+    gap: 8px;
+  }
+  .hero .actions {
+    margin: 20px 0;
+  }
+  .hero .lead {
+    margin: 16px 0;
+    line-height: 1.45;
+  }
   .hero h1 {
     font-size: clamp(39px, 11vw, 64px);
   }
@@ -322,7 +371,8 @@ main:focus {
     padding: 34px 0 50px;
   }
   .hero .art {
-    max-width: 500px;
+    width: 85%;
+    max-width: 420px;
     margin: auto;
   }
   .title {
@@ -352,6 +402,17 @@ main:focus {
   }
   .title a {
     font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    gap: 4px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .resume-link {
+    font-size: 13px;
   }
 }
 @media print {

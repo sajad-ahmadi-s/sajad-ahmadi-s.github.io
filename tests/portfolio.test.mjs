@@ -114,3 +114,30 @@ test('each case study identifies the role, work, and engineering decision', () =
     assert.ok((html.match(/<li\b/g) ?? []).length >= 2);
   }
 });
+
+test('project cards show the stack and both phone screenshots', () => {
+  for (const path of ['/', '/work/']) {
+    const html = read(path + 'index.html');
+    for (const file of [
+      'elva-ai.jpg',
+      'elva-messages.jpg',
+      'drh-glucose.png',
+      'drh-meals.png',
+    ])
+      assert.ok(html.includes('src="/apps/' + file + '"'));
+    assert.equal(html.match(/class="tech"/g)?.length, 3);
+  }
+});
+test('all secondary releases have entries and Kiosk stays accessible', () => {
+  const html = read('/work/index.html');
+  for (const name of [
+    'Astromind',
+    'Adonis',
+    'Adonis Pro',
+    'Vibes',
+    'Irandokht',
+    'WanderLuv',
+  ])
+    assert.ok(html.includes('>' + name + '</h3>'));
+  assert.ok(html.includes('href="/work/kiosk/"'));
+});

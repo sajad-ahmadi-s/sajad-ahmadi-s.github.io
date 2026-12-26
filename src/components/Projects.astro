@@ -10,11 +10,12 @@ const { heading: Heading = 'h2' } = Astro.props;
 <div class="grid">
   {projects
     .filter(({ id }) => id !== 'kiosk')
-    .map(({ name, id, summary }) => (
+    .map(({ name, id, summary, tech }) => (
       <a class="card" href={'/work/' + id + '/'}>
         <Device id={id} />
         <Heading class="subheading">{name} ↗</Heading>
         <p>{summary}</p>
+        <span class="tech">{tech}</span>
       </a>
     ))}
 </div>
@@ -22,3 +23,15 @@ const { heading: Heading = 'h2' } = Astro.props;
   Elva Chairside and Elva screenshots from the App Store · Dr. H from Google
   Play
 </p>
+<style>
+  .tech {
+    display: block;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .caption {
+    margin-top: 24px;
+  }
+</style>

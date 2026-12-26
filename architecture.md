@@ -13,9 +13,9 @@ Astro builds eleven static HTML pages with strict TypeScript. GitHub Pages serve
 
 src/layouts/Site.astro supplies the language, title, description, canonical URL, social metadata, skip link, navigation, theme switch, and footer. Astro generates a sitemap. Keep astro.config.mjs, public/robots.txt, and the canonical URL checks in sync if the hostname changes.
 
-src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Tablet.astro screenshots, a GlucosePreview.astro phone screenshot, and an SVG waveform for the homepage, project cards, and case studies.
+src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Tablet.astro screenshots, paired phone screenshots, and an SVG waveform for the homepage, project cards, and case studies.
 
-CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the original public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
+CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. The compact menu uses a disclosure button at widths up to 960px. Navigation stays visible when JavaScript is unavailable. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the original public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
 
 ## Local development
 
