@@ -1,0 +1,29 @@
+---
+import Site from '../layouts/Site.astro';
+import Actions from '../components/Actions.astro';
+import { intro } from '../portfolio';
+---
+
+<Site
+  narrow
+  title="About me"
+  label="Profile / 04"
+  description="I’m Sajad, a senior mobile engineer based in Iran. I build Flutter apps for healthcare, messaging and AI."
+>
+  <h1>About me</h1>
+  <p class="lead">I’m Sajad, a senior mobile engineer based in Iran. {intro}</p>
+  <h2>How I work</h2>
+  <p>
+    I work with product and engineering teams to define features and agree on
+    API contracts. I also write Flutter and native iOS code, coordinate testing
+    and help teams ship releases.
+  </p>
+  <h2>Technical focus</h2>
+  <p>
+    Flutter and Dart on iOS and Android, real-time messaging, speech
+    recognition, streaming text-to-speech and reusable mobile packages.
+  </p>
+  <h2>Education</h2>
+  <p>B.Sc. in Computer Engineering, Software</p>
+  <Actions contact />
+</Site>

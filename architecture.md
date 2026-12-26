@@ -1,0 +1,30 @@
+# Portfolio architecture
+
+Astro builds ten static HTML pages with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
+
+## Content and routes
+
+- src/portfolio.ts holds project records, job history, engineering notes, release names, skills, the introduction, and contact links. Page-specific copy lives alongside the markup.
+- src/pages/ defines the home, experience, engineering, about, contact, résumé, and work pages. The work/[id].astro route builds one page per project and cycles to the next project in source order.
+- The home page maps the prototype’s legacy fragments to static routes. Extend this mapping when migrating another fragment. Keep project IDs stable.
+- src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The device screens use fictional data.
+
+## Rendering and accessibility
+
+src/layouts/Site.astro supplies the language, title, description, canonical URL, social metadata, skip link, navigation, theme switch, and footer. Astro generates a sitemap. Keep astro.config.mjs, public/robots.txt, and the canonical URL checks in sync if the hostname changes.
+
+src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Phone.astro screens and an SVG waveform for the homepage, project cards, and case studies.
+
+CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. Links, field notes, and page content work without JavaScript. The résumé uses the browser print dialog.
+
+## Local development
+
+Use Node 26. Install with `npm ci` and start development with `npm run dev`. Run `npm test` for Astro diagnostics, a production build, and Node tests of the generated HTML and sitemap. Run `npm run preview` to inspect dist/ in a browser.
+
+## Deployment
+
+The manual workflow in .github/workflows/pages.yml builds on Ubuntu and uploads dist/ only after tests pass. Only the deploy job has Pages write and identity token permissions.
+
+After owner approval, push to the matching GitHub user repository, choose GitHub Actions as the Pages source, and run “Deploy portfolio to GitHub Pages” from main. Pushing alone does not trigger deployment. Verify the root, a direct case study URL, the sitemap, and the résumé after deployment.
+
+[GitHub Pages workflow reference](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

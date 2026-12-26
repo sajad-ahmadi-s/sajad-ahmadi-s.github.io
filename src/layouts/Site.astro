@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import { email, github } from '../portfolio';
+interface Props {
+  title: string;
+  description: string;
+  label?: string;
+  narrow?: boolean;
+}
+const { title, description, label, narrow } = Astro.props;
+const fullTitle =
+  title === 'Senior Mobile Engineer'
+    ? 'Sajad Ahmadi · ' + title
+    : title + ' · Sajad Ahmadi';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('portfolioDark');
+        if (saved === 'true' || saved === 'false')
+          document.documentElement.dataset.theme =
+            saved === 'true' ? 'dark' : 'light';
+      } catch (error) {
+        console.warn('Using system theme', error);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <a class="logo" href="/">
+        Sajad Ahmadi<b>.</b>
+      </a>
+      <nav aria-label="Main">
+        {['Work', 'Experience', 'Engineering', 'About', 'Contact'].map(
+          (name) => {
+            const href = '/' + name.toLowerCase() + '/';
+            return (
+              <a
+                href={href}
+                aria-current={
+                  Astro.url.pathname === href
+                    ? 'page'
+                    : Astro.url.pathname.startsWith(href)
+                      ? 'location'
+                      : undefined
+                }
+              >
+                {name}
+              </a>
+            );
+          },
+        )}
+      </nav>
+      <button hidden id="theme" aria-label="Switch theme"></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class:list={[{ body: narrow }]}>
+        {label && <small class="label">{label}</small>}
+        <slot />
+      </div>
+    </main>
+    <footer>
+      <a href={'mailto:' + email}>{email} ↗</a>
+      <a href={github}>GitHub ↗</a>
+      <a href="/resume/">Résumé →</a>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      function isDark() {
+        return root.dataset.theme
+          ? root.dataset.theme === 'dark'
+          : system.matches;
+      }
+      function update() {
+        toggle.textContent = isDark() ? '☼' : '☾';
+        toggle.title = isDark()
+          ? 'Switch to light theme'
+          : 'Switch to dark theme';
+        toggle.setAttribute('aria-label', toggle.title);
+      }
+      system.addEventListener('change', update);
+      toggle.onclick = () => {
+        const dark = !isDark();
+        root.dataset.theme = dark ? 'dark' : 'light';
+        update();
+        try {
+          localStorage.setItem('portfolioDark', String(dark));
+        } catch (error) {
+          console.warn('Cannot save theme', error);
+        }
+      };
+      update();
+      toggle.hidden = false;
+    </script>
+  </body>
+</html>

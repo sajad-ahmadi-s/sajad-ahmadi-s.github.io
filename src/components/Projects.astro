@@ -1,0 +1,21 @@
+---
+import { projects } from '../portfolio';
+import Device from './Device.astro';
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+
+<div class="grid">
+  {projects.map(({ name, id, summary }) => (
+    <a class="card" href={'/work/' + id + '/'}>
+      <Device id={id} />
+      <Heading class="subheading">{name} ↗</Heading>
+      <p>{summary}</p>
+    </a>
+  ))}
+</div>
+<p class="caption">
+  Device illustrations are concept designs using fictional data.
+</p>

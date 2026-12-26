@@ -1,0 +1,16 @@
+---
+import { email, github } from '../portfolio';
+interface Props {
+  contact?: boolean;
+}
+const { contact } = Astro.props;
+---
+
+<div class="actions">
+  <a class="btn primary" href={contact ? 'mailto:' + email : '/work/'}>
+    {contact ? 'Email me' : 'View work'} ↗
+  </a>
+  <a class="btn" href={contact ? github : '/resume/'}>
+    {contact ? 'GitHub ↗' : 'View résumé →'}
+  </a>
+</div>

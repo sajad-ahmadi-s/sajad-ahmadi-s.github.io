@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import { email } from '../portfolio';
+import Actions from '../components/Actions.astro';
+---
+
+<Site
+  narrow
+  title="Get in touch"
+  label="Contact / 05"
+  description="I’m based in Iran and open to senior mobile roles in Japan and Southeast Asia. I would need visa sponsorship to relocate."
+>
+  <h1>Get in touch</h1>
+  <p class="lead">
+    I’m based in Iran and open to senior mobile roles in Japan and Southeast
+    Asia. I would need visa sponsorship to relocate.
+  </p>
+  <p>Tell me about your product, the team and where the role is based.</p>
+  <a class="link" href={'mailto:' + email}>
+    {email}
+  </a>
+  <Actions contact />
+</Site>

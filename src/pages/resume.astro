@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+import Timeline from '../components/Timeline.astro';
+import Releases from '../components/Releases.astro';
+import { intro, email, github, skills } from '../portfolio';
+---
+
+<Site
+  title="Résumé"
+  description={'Senior Mobile Engineer · Flutter · iOS · Android. ' + intro}
+>
+  <h1>Sajad Ahmadi</h1>
+  <h2 class="subheading">Senior Mobile Engineer · Flutter · iOS · Android</h2>
+  <p>
+    Iran · <a href={'mailto:' + email}>{email}</a> ·{' '}
+    <a href={github}>{github.slice(8)}</a>
+  </p>
+  <p class="lead">{intro}</p>
+  <div class="actions">
+    <button class="primary" id="print">
+      Print / Save PDF
+    </button>
+    <a href="/contact/">Contact →</a>
+  </div>
+  <Timeline />
+  <Releases />
+  <p>
+    <b>Skills</b>
+    {'　' + skills}
+  </p>
+  <script>
+    document
+      .querySelector('#print')!
+      .addEventListener('click', () => window.print());
+  </script>
+</Site>

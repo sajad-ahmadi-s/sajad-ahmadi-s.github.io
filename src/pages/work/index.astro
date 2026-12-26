@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import Projects from '../../components/Projects.astro';
+import Releases from '../../components/Releases.astro';
+---
+
+<Site
+  title="Selected work"
+  label="Portfolio / 01"
+  description="Three projects from my work in dental care and diabetes management."
+>
+  <h1>Selected work</h1>
+  <p class="lead">
+    Three projects from my work in dental care and diabetes management.
+  </p>
+  <Projects />
+  <div style="margin-top:40px">
+    <Releases />
+  </div>
+</Site>

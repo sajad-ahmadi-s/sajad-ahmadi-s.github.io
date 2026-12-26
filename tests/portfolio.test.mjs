@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const routes = [
+  '/',
+  '/experience/',
+  '/about/',
+  '/engineering/',
+  '/contact/',
+  '/resume/',
+  '/work/',
+  '/work/chairside/',
+  '/work/kiosk/',
+  '/work/drh/',
+];
+const read = (path) => readFileSync('dist' + path, 'utf8');
+const sitemap = read('/sitemap-0.xml');
+for (const route of routes) {
+  test(route, () => {
+    const html = read(route + 'index.html');
+    const url = 'https://sajad-ahmadi-s.github.io' + route;
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    assert.match(html, /<meta name="description" content="[^"]+"/);
+    assert.equal(html.match(/<h1\b/g)?.length, 1);
+    for (const [, href] of html.matchAll(/<a\b[^>]* href="(\/[^"]*)"/g)) {
+      assert.ok(routes.includes(href), 'Missing page ' + href);
+    }
+  });
+}
+test('shared content and field notes', () => {
+  for (const path of ['/resume/', '/experience/']) {
+    assert.equal(read(path + 'index.html').match(/<article\b/g)?.length, 4);
+  }
+  assert.equal(read('/engineering/index.html').match(/<details\b/g)?.length, 3);
+  for (const name of ['Elva Chairside', 'Elva Kiosk', 'Dr. H']) {
+    for (const path of ['/', '/work/', '/resume/'])
+      assert.ok(read(path + 'index.html').includes(name));
+  }
+});
+
+test('project cards follow the section heading level', () => {
+  for (const [route, level] of [
+    ['/', 3],
+    ['/work/', 2],
+  ]) {
+    const cards =
+      read(route + 'index.html').match(/<a class="card".*?<\/a>/gs) ?? [];
+    assert.equal(cards.length, 3);
+    for (const card of cards) assert.ok(card.includes('<h' + level + ' '));
+  }
+});

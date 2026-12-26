@@ -1,0 +1,44 @@
+---
+import Site from '../../layouts/Site.astro';
+import Device from '../../components/Device.astro';
+import { projects } from '../../portfolio';
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      next: projects[(i + 1) % projects.length],
+      number: i + 1,
+    },
+  }));
+}
+const { project, next, number } = Astro.props;
+---
+
+<Site title={project.name} description={project.contribution}>
+  <a class="link" href="/work/">
+    ← All work
+  </a>
+  <div class="split">
+    <div>
+      <small class="label">Case study / 0{number}</small>
+      <h1>{project.name}</h1>
+      <h2>{project.summary}</h2>
+      <p class="lead">{project.question}</p>
+      <b>{project.tech}</b>
+    </div>
+    <div>
+      <Device id={project.id} />
+      <p class="caption">Concept illustration · Fictional data</p>
+    </div>
+  </div>
+  <div class="body">
+    <h2>My contribution</h2>
+    <p class="lead">{project.contribution}</p>
+    <h2>Engineering perspective</h2>
+    <p class="lead">{project.perspective}</p>
+    <a class="link" href={'/work/' + next.id + '/'}>
+      Next project · {next.name} →
+    </a>
+  </div>
+</Site>

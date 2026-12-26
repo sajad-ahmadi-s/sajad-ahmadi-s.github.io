@@ -1,0 +1,27 @@
+---
+import Phone from './Phone.astro';
+import type { projects } from '../portfolio';
+interface Props {
+  id: (typeof projects)[number]['id'];
+  hero?: boolean;
+}
+const { id, hero } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={['art', id]}>
+  {hero && (
+    <>
+      <svg class="wave" viewBox="0 0 500 300">
+        {Array.from({ length: 16 }, (_, i) => (
+          <path
+            fill="none"
+            stroke="currentColor"
+            d={`M0 150 C80 ${50 + i * 14} 110 ${400 - i * 32} 250 150 S410 ${20 + i * 18} 500 150`}
+          />
+        ))}
+      </svg>
+      <Phone id="kiosk" back />
+    </>
+  )}
+  <Phone id={id} />
+</div>

@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import Projects from '../components/Projects.astro';
+import Actions from '../components/Actions.astro';
+import Device from '../components/Device.astro';
+import { intro } from '../portfolio';
+---
+
+<Site title="Senior Mobile Engineer" description={intro}>
+  <script is:inline>
+    const fragment = location.hash.slice(1);
+    if (
+      [
+        'work',
+        'experience',
+        'engineering',
+        'about',
+        'contact',
+        'resume',
+      ].includes(fragment)
+    )
+      location.replace('/' + fragment + '/');
+    if (['chairside', 'kiosk', 'drh'].includes(fragment))
+      location.replace('/work/' + fragment + '/');
+  </script>
+  <section class="hero">
+    <div>
+      <div class="status">Open to relocation</div>
+      <h1>Sajad Ahmadi</h1>
+      <h2>Senior Mobile Engineer</h2>
+      <p class="lead">{intro}</p>
+      <Actions />
+    </div>
+    <Device id="chairside" hero />
+  </section>
+  <section>
+    <div class="title">
+      <h2>Selected work</h2>
+      <a class="link" href="/work/">
+        All work →
+      </a>
+    </div>
+    <Projects heading="h3" />
+  </section>
+</Site>

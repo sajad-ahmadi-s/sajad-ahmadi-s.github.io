@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import { notes } from '../portfolio';
+---
+
+<Site
+  narrow
+  title="Field notes"
+  label="Engineering / 03"
+  description="Three design decisions that come up in Flutter projects."
+>
+  <h1>Field notes</h1>
+  <p class="lead">Three design decisions that come up in Flutter projects.</p>
+  {notes.map((note, i) => (
+    <details open={i === 0}>
+      <summary>{note.title}</summary>
+      <p>{note.body}</p>
+      <p>{note.example}</p>
+    </details>
+  ))}
+</Site>

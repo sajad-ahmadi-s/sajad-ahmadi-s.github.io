@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sajad-ahmadi-s.github.io/sitemap-index.xml

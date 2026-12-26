@@ -1,0 +1,14 @@
+---
+import { jobs } from '../portfolio';
+---
+
+{jobs.map((job) => (
+  <article class="row">
+    <small class="label">{job.date}</small>
+    <div>
+      <h2 class="subheading">{job.company}</h2>
+      <strong>{job.role}</strong>
+      <p>{job.description}</p>
+    </div>
+  </article>
+))}
