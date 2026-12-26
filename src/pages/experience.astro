@@ -2,18 +2,13 @@
 import Site from '../layouts/Site.astro';
 import Timeline from '../components/Timeline.astro';
 import Actions from '../components/Actions.astro';
+const intro =
+  'I lead mobile development at Elva AI and 6thSolution. Previously, I led the Flutter team behind Dr. H at Arsam Vandad.';
 ---
 
-<Site
-  title="Experience"
-  label="Career / 02"
-  description="From building mobile apps for clients to leading Flutter teams across two companies."
->
+<Site title="Experience" label="Career / 02" description={intro}>
   <h1>Experience</h1>
-  <p class="lead">
-    From building mobile apps for clients to leading Flutter teams across two
-    companies.
-  </p>
+  <p class="lead">{intro}</p>
   <Timeline />
   <Actions />
 </Site>

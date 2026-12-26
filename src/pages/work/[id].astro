@@ -25,7 +25,7 @@ const screens = elva
     ];
 ---
 
-<Site title={project.name} description={project.contribution}>
+<Site title={project.name} description={project.outcome}>
   <a class="link" href="/work/">
     ← All work
   </a>
@@ -34,8 +34,19 @@ const screens = elva
       <small class="label">Case study / 0{number}</small>
       <h1>{project.name}</h1>
       <h2>{project.summary}</h2>
-      <p class="lead">{project.question}</p>
-      <b>{project.tech}</b>
+      <p class="lead">{project.outcome}</p>
+      <dl>
+        <div>
+          <dt>Role</dt>
+          <dd>
+            {project.role} · {project.company}
+          </dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{project.tech}</dd>
+        </div>
+      </dl>
     </div>
     <div>
       {project.id === 'drh' || elva ? (
@@ -90,11 +101,29 @@ const screens = elva
       )}
     </div>
   </div>
-  <div class="body">
-    <h2>My contribution</h2>
-    <p class="lead">{project.contribution}</p>
-    <h2>Engineering perspective</h2>
-    <p class="lead">{project.perspective}</p>
+  <section class="row">
+    <h2 class="subheading">The challenge</h2>
+    <p>{project.challenge}</p>
+  </section>
+  <section class="row">
+    <h2 class="subheading">My contribution</h2>
+    <ul>
+      {project.contributions.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+  <section class="row">
+    <h2 class="subheading">Engineering perspective</h2>
+    <div>
+      <h3>{project.topic}</h3>
+      <p>{project.perspective}</p>
+    </div>
+  </section>
+  <div class="next">
+    <a class="link" href="/experience/">
+      View experience →
+    </a>
     <a class="link" href={'/work/' + next.id + '/'}>
       Next project · {next.name} →
     </a>
@@ -102,6 +131,64 @@ const screens = elva
 </Site>
 
 <style>
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    gap: 12px;
+  }
+  dt {
+    width: 50px;
+    flex: none;
+    color: var(--soft);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .row h2 {
+    flex: 0 0 26%;
+    margin: 0;
+  }
+  .row p,
+  ul {
+    font-size: 18px;
+    color: var(--soft);
+    max-width: 68ch;
+    margin: 0;
+  }
+  ul {
+    padding-left: 1.1em;
+  }
+  li::marker {
+    color: var(--accent);
+  }
+  li + li {
+    margin-top: 9px;
+  }
+  h3 {
+    font-size: 19px;
+    margin: 0 0 8px;
+  }
+  .next {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  @media (max-width: 760px) {
+    .row h2 {
+      margin-bottom: 12px;
+    }
+    .row p,
+    ul {
+      font-size: 16px;
+    }
+  }
+
   .screens {
     display: flex;
     justify-content: center;

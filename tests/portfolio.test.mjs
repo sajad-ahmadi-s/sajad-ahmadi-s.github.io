@@ -98,3 +98,19 @@ test('contact options are email and GitHub only', () => {
     assert.ok(main.includes('href="https://github.com/sajad-ahmadi-s"'));
   }
 });
+
+test('each case study identifies the role, work, and engineering decision', () => {
+  for (const route of routes.filter(
+    (path) => path.startsWith('/work/') && path !== '/work/',
+  )) {
+    const html = read(route + 'index.html');
+    assert.match(
+      html,
+      /<dd[^>]*>Lead Developer · (Elva AI|Arsam Vandad)<\/dd>/,
+    );
+    assert.match(html, /<h2[^>]*>The challenge<\/h2>/);
+    assert.match(html, /<h2[^>]*>My contribution<\/h2>/);
+    assert.match(html, /<h2[^>]*>Engineering perspective<\/h2>/);
+    assert.ok((html.match(/<li\b/g) ?? []).length >= 2);
+  }
+});

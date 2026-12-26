@@ -5,12 +5,20 @@ export const projects = [
       'https://apps.apple.com/us/app/elva-chairside-dental-notes/id6777643455?platform=ipad',
     name: 'Elva Chairside',
     summary: 'Visit recording and transcription',
-    question:
-      'How can a dental team capture a visit while keeping its attention on the patient?',
-    contribution:
-      'I worked on recording dental visits and turning speech into transcripts. My work across the Elva apps also included a native iOS voice plugin that multiple Flutter apps could use.',
+    company: 'Elva AI',
+    role: 'Lead Developer',
+    challenge:
+      'A clinician needs to document a visit while staying focused on the patient. The team also needs a clear way to start, pause and finish recording on an iPad.',
+    contributions: [
+      'As Lead Developer at Elva AI, I coordinated testing and releases with the mobile developers.',
+      'I built the native iOS voice plugin that Flutter apps use to capture audio.',
+      'I implemented visit recording and transcription for the Elva dental apps.',
+    ],
+    topic: 'What belongs in the voice plugin?',
     perspective:
-      'Audio capture belongs close to the platform. Keeping the recording controls and visit flow in the app lets each product use the same native capabilities in a different clinical setting.',
+      'A voice plugin can handle audio capture while the Flutter app decides when a visit starts and when the clinician can record. That separation lets another app reuse the audio code without adopting Chairside’s visit workflow.',
+    outcome:
+      'Multiple Elva apps use the native iOS voice plugin I built. In Chairside, dental teams can record a visit and turn speech into a transcript.',
     tech: 'Flutter · iOS · Speech recognition',
   },
   {
@@ -19,12 +27,20 @@ export const projects = [
       'https://apps.apple.com/us/app/elva-dental-office-assistant/id6754454737',
     name: 'Elva',
     summary: 'AI assistant and patient messaging',
-    question:
-      'How can a dental team ask questions about the practice and keep up with patient messages between appointments?',
-    contribution:
-      'I worked on real-time messaging and AI chat, including replies, reactions, read receipts and attachments. Across the Elva apps, I also built shared chat and authentication packages.',
+    company: 'Elva AI',
+    role: 'Lead Developer',
+    challenge:
+      'A dental team might reply to a patient and then ask the AI assistant about the day’s schedule. The two conversations look similar, but each needs different feedback after the user taps Send.',
+    contributions: [
+      'I planned features with product and engineering, agreed on API contracts and resolved integration issues.',
+      'I worked on AI chat and built shared Flutter packages for chat, authentication and UI across the Elva apps.',
+      'I implemented replies, reactions, read receipts and attachments, and coordinated testing and releases.',
+    ],
+    topic: 'What does “sent” mean?',
     perspective:
-      'A conversation with a patient and a conversation with an AI assistant can share a message composer. The app still needs to decide what happens after sending. A patient message may get a read receipt, while an assistant response may arrive in pieces.',
+      'A patient message can reach the server before the patient reads it. An AI answer can start appearing before the assistant finishes writing. A shared Flutter composer can collect the text, while each conversation decides whether to show a receipt or a response in progress.',
+    outcome:
+      'I led mobile development at Elva AI and built real-time messaging and AI chat. Dental teams can now reply to patients and ask questions about the practice in the same app.',
     tech: 'Flutter · Real-time messaging · AI chat',
   },
   {
@@ -33,12 +49,20 @@ export const projects = [
       'https://play.google.com/store/apps/details?id=university.mydiet.com.mydiet',
     name: 'Dr. H',
     summary: 'Diabetes tracking and meal planning',
-    question:
-      'Meal planning, reminders and glucose logs all compete for space in a daily health app.',
-    contribution:
-      'I led Flutter development at Arsam Vandad for Dr. H. I worked with the team on meal planning, calorie tracking, reminders and blood glucose logging.',
+    company: 'Arsam Vandad',
+    role: 'Lead Developer',
+    challenge:
+      'People using Dr. H need to record a glucose reading quickly and still see how it fits into a day of meals, calorie targets and reminders.',
+    contributions: [
+      'I coordinated feature delivery with developers and stakeholders at Arsam Vandad.',
+      'I worked on meal planning, calorie tracking, reminders and blood glucose logging.',
+      'I used BLoC, APIs and local storage to manage app data and also worked on speech input and video.',
+    ],
+    topic: 'When should a reading enter the chart?',
     perspective:
-      'I used BLoC, APIs and local storage. A useful boundary in this kind of app is the difference between the reading a person is entering and the history already stored.',
+      'A reading in an input field can change with every keystroke. The chart represents saved history. Keeping the draft separate from that history means a correction or a cancelled entry should leave the graph unchanged.',
+    outcome:
+      'I led the Flutter team that delivered Dr. H. The app brings a meal journal and glucose dashboard together so people can review their nutrition and glucose trends in one place.',
     tech: 'Flutter · BLoC · Local storage',
   },
   {
@@ -47,12 +71,20 @@ export const projects = [
       'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
     name: 'Elva Kiosk',
     summary: 'Multilingual patient check-in',
-    question:
-      'A patient checking in at a shared device needs to understand each step and enter insurance details accurately.',
-    contribution:
-      'I implemented multilingual patient check-in and insurance card text recognition for the Elva dental apps.',
+    company: 'Elva AI',
+    role: 'Lead Developer',
+    challenge:
+      'Patients checking in on a shared iPad may need instructions in another language. They also need to enter long insurance identifiers accurately.',
+    contributions: [
+      'As mobile lead at Elva AI, I worked with product and engineering to define requirements for patient check-in.',
+      'I added optical character recognition (OCR) to read text from insurance cards.',
+      'I implemented multilingual check-in so patients could follow the steps in their preferred language.',
+    ],
+    topic: 'Which details should change with the language?',
     perspective:
-      'The two features address different barriers. Language selection makes the instructions accessible. Optical character recognition can spare a patient from typing long identifiers from a card.',
+      'Instructions and field labels need to follow the patient’s language. An insurance identifier needs to stay exactly as printed, including leading zeros. The distinction matters when displaying scanned text inside a localized form.',
+    outcome:
+      'Patients can follow check-in instructions in their language and scan insurance details on the same iPad. The scanner can fill in text they would otherwise have to type.',
     tech: 'Flutter · Localization · OCR',
   },
 ] as const;
@@ -62,8 +94,8 @@ export const jobs = [
     company: '6thSolution Technologies & Elva AI',
     role: 'Lead Developer',
     highlights: [
-      'Led mobile development across 6thSolution and Elva AI, coordinating feature planning, testing and releases.',
-      'Worked with product and engineering teams to define requirements and API contracts.',
+      'Led mobile development at Elva AI and 6thSolution, coordinating feature planning, testing and releases.',
+      'Worked with product and engineering teams to define API contracts and resolve integration issues.',
       'Built real-time messaging, AI chat, speech recognition and streaming text-to-speech.',
       'Created shared Flutter packages for authentication, chat and UI, plus a native iOS voice plugin used by multiple Elva apps.',
     ],
@@ -73,7 +105,7 @@ export const jobs = [
     company: 'Arsam Vandad',
     role: 'Lead Developer',
     highlights: [
-      'Led Flutter development for Dr. H, a diabetes app with meal planning, calorie tracking, reminders and blood glucose logs.',
+      'Led the Flutter team that delivered Dr. H, a diabetes app with meal planning, calorie tracking, reminders and blood glucose logs.',
       'Worked with developers and stakeholders to deliver features using BLoC, APIs and local storage.',
     ],
   },
