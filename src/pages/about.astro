@@ -5,25 +5,66 @@ import { intro } from '../portfolio';
 ---
 
 <Site
-  narrow
   title="About me"
-  label="Profile / 04"
   description="I’m Sajad, a senior mobile engineer based in Iran. I build Flutter apps for healthcare, messaging and AI."
 >
-  <h1>About me</h1>
-  <p class="lead">I’m Sajad, a senior mobile engineer based in Iran. {intro}</p>
-  <h2>How I work</h2>
-  <p>
-    I work with product and engineering teams to define features and agree on
-    API contracts. I also write Flutter and native iOS code, coordinate testing
-    and help teams ship releases.
-  </p>
-  <h2>Technical focus</h2>
-  <p>
-    Flutter and Dart on iOS and Android, real-time messaging, speech
-    recognition, streaming text-to-speech and reusable mobile packages.
-  </p>
-  <h2>Education</h2>
-  <p>B.Sc. in Computer Engineering, Software</p>
-  <Actions contact />
+  <div class="profile">
+    <div class="body">
+      <img
+        class="portrait"
+        src="/profile.png"
+        width="1254"
+        height="1254"
+        alt="Sajad Ahmadi"
+      />
+      <small class="label">Profile / 04</small>
+      <h1>About me</h1>
+      <p class="lead">
+        I’m Sajad, a senior mobile engineer based in Iran. {intro}
+      </p>
+      <h2>How I work</h2>
+      <p>
+        I work with product and engineering teams to define features and agree
+        on API contracts. I also write Flutter and native iOS code, coordinate
+        testing and help teams ship releases.
+      </p>
+      <h2>Technical focus</h2>
+      <p>
+        Flutter and Dart on iOS and Android, real-time messaging, speech
+        recognition, streaming text-to-speech and reusable mobile packages.
+      </p>
+      <h2>Education</h2>
+      <p>B.Sc. in Computer Engineering, Software</p>
+      <Actions contact />
+    </div>
+  </div>
 </Site>
+
+<style>
+  .profile {
+    position: relative;
+  }
+  .body {
+    max-width: 69%;
+  }
+  .portrait {
+    position: absolute;
+    right: 5%;
+    top: 20px;
+    width: min(22%, 248px);
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  @media (max-width: 850px) {
+    .body {
+      max-width: 100%;
+    }
+    .portrait {
+      position: static;
+      float: right;
+      width: clamp(72px, 22vw, 100px);
+      margin: 0 0 12px 10px;
+    }
+  }
+</style>
