@@ -26,7 +26,7 @@ for (const route of routes) {
     assert.match(html, /<meta name="description" content="[^"]+"/);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     for (const [, href] of html.matchAll(/<a\b[^>]* href="(\/[^"]*)"/g)) {
-      if (href.startsWith('/apps/')) {
+      if (href.startsWith('/apps/') || href.endsWith('.pdf')) {
         assert.ok(readFileSync('dist' + href).length > 0);
       } else {
         assert.ok(routes.includes(href), 'Missing page ' + href);
@@ -70,5 +70,31 @@ test('case studies link to their official stores and full-size screenshots', () 
     assert.ok(page.includes('href="https://' + store + '/'));
     for (const file of images)
       assert.ok(page.includes('href="/apps/' + file + '"'));
+  }
+});
+
+test('recruiters can open the HTML résumé or download the PDF', () => {
+  const pdf = '/Sajad_Ahmadi_Resume.pdf';
+  assert.equal(read(pdf).slice(0, 5), '%PDF-');
+  for (const route of ['/', '/experience/', '/resume/']) {
+    const html = read(route + 'index.html');
+    assert.match(html, /<header\b[^>]*>.*href="\/resume\/".*<\/header>/s);
+    assert.match(
+      html,
+      /<a\b[^>]*href="\/Sajad_Ahmadi_Resume\.pdf"[^>]*download/,
+    );
+  }
+});
+
+test('contact options are email and GitHub only', () => {
+  for (const route of routes) {
+    assert.doesNotMatch(read(route + 'index.html'), /linkedin/i);
+  }
+  for (const route of ['/about/', '/contact/']) {
+    const main = read(route + 'index.html')
+      .split('<main')[1]
+      .split('</main>')[0];
+    assert.ok(main.includes('href="mailto:sajad.ahmadi.dev@gmail.com"'));
+    assert.ok(main.includes('href="https://github.com/sajad-ahmadi-s"'));
   }
 });

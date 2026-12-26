@@ -1,0 +1,15 @@
+---
+interface Props {
+  primary?: boolean;
+}
+const { primary } = Astro.props;
+---
+
+<a
+  class:list={['btn', { primary }]}
+  href="/Sajad_Ahmadi_Resume.pdf"
+  download
+  type="application/pdf"
+>
+  Download CV <span aria-hidden="true">↓</span>
+</a>

@@ -1,5 +1,6 @@
 ---
 import { email, github } from '../portfolio';
+import DownloadCV from './DownloadCV.astro';
 interface Props {
   contact?: boolean;
 }
@@ -10,7 +11,18 @@ const { contact } = Astro.props;
   <a class="btn primary" href={contact ? 'mailto:' + email : '/work/'}>
     {contact ? 'Email me' : 'View work'} ↗
   </a>
-  <a class="btn" href={contact ? github : '/resume/'}>
-    {contact ? 'GitHub ↗' : 'View résumé →'}
-  </a>
+  {contact ? (
+    <a class="btn" href={github}>
+      GitHub ↗
+    </a>
+  ) : (
+    <DownloadCV />
+  )}
 </div>
+<style>
+  @media (max-width: 400px) {
+    .actions .btn {
+      padding-inline: 10px;
+    }
+  }
+</style>

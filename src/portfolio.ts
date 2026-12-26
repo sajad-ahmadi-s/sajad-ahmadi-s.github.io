@@ -61,29 +61,39 @@ export const jobs = [
     date: 'Feb 2025 – Present',
     company: '6thSolution Technologies & Elva AI',
     role: 'Lead Developer',
-    description:
-      'Led mobile developers across both companies. Built real-time messaging, AI chat, speech features, shared Flutter packages and a native iOS voice plugin. Coordinated testing and releases.',
+    highlights: [
+      'Led mobile development across 6thSolution and Elva AI, coordinating feature planning, testing and releases.',
+      'Worked with product and engineering teams to define requirements and API contracts.',
+      'Built real-time messaging, AI chat, speech recognition and streaming text-to-speech.',
+      'Created shared Flutter packages for authentication, chat and UI, plus a native iOS voice plugin used by multiple Elva apps.',
+    ],
   },
   {
     date: 'Mar 2022 – Feb 2025',
     company: 'Arsam Vandad',
     role: 'Lead Developer',
-    description:
-      'Led Flutter development for Dr. H, including meal planning, calorie tracking, reminders and blood glucose logs.',
+    highlights: [
+      'Led Flutter development for Dr. H, a diabetes app with meal planning, calorie tracking, reminders and blood glucose logs.',
+      'Worked with developers and stakeholders to deliver features using BLoC, APIs and local storage.',
+    ],
   },
   {
     date: 'Jul 2020 – Aug 2022',
     company: 'Soshians',
     role: 'Developer',
-    description:
-      'Sole Flutter developer on Irandokht. Built maps, scanning, real-time communication, notifications and media playback.',
+    highlights: [
+      'Served as the sole Flutter developer on Irandokht, from requirements and API integration to production fixes and releases.',
+      'Built maps, scanning, real-time communication, notifications and media playback.',
+    ],
   },
   {
     date: 'Feb 2019 – May 2020',
     company: 'Freelance',
     role: 'Mobile & Web Developer',
-    description:
-      'Built Smart Assistant with voice controls and a web admin console. Developed event information and map navigation for Tehran Exhibition.',
+    highlights: [
+      'Built Smart Assistant with voice controls, API integrations and a web admin console.',
+      'Developed event information and map navigation for Tehran Exhibition.',
+    ],
   },
 ] as const;
 export const notes = [

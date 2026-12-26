@@ -1,4 +1,5 @@
 ---
+import DownloadCV from '../components/DownloadCV.astro';
 import Site from '../layouts/Site.astro';
 import Timeline from '../components/Timeline.astro';
 import Releases from '../components/Releases.astro';
@@ -19,9 +20,8 @@ import { intro, email, github, skills } from '../portfolio';
   </p>
   <p class="lead">{intro}</p>
   <div class="actions">
-    <button class="primary" id="print">
-      Print / Save PDF
-    </button>
+    <DownloadCV primary />
+    <button id="print">Print</button>
     <a href="/contact/">Contact →</a>
   </div>
   <Timeline />

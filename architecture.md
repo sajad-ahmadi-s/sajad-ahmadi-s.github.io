@@ -15,7 +15,7 @@ src/layouts/Site.astro supplies the language, title, description, canonical URL,
 
 src/styles/global.css defines the palette, typography, shared layouts, focus indicators, and print rules. Component-specific styles stay scoped. The system font stack matches the original HTML. Device.astro composes Tablet.astro screenshots, a GlucosePreview.astro phone screenshot, and an SVG waveform for the homepage, project cards, and case studies.
 
-CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. Links, field notes, and page content work without JavaScript. The résumé uses the browser print dialog.
+CSS follows the system theme. A small script reads the prototype’s portfolioDark preference before rendering. The switch updates the document and saves the choice when storage is available. Links, field notes, and page content work without JavaScript. DownloadCV.astro links directly to the original public/Sajad_Ahmadi_Resume.pdf. The separate HTML résumé supports browser printing.
 
 ## Local development
 

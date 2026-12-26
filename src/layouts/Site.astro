@@ -68,6 +68,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           },
         )}
       </nav>
+      <a
+        class="resume-link"
+        href="/resume/"
+        aria-current={Astro.url.pathname === '/resume/' ? 'page' : undefined}
+      >
+        Résumé
+      </a>
       <button hidden id="theme" aria-label="Switch theme"></button>
     </header>
     <main id="main" tabindex="-1">
