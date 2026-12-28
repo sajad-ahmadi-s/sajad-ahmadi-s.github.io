@@ -1,0 +1,259 @@
+---
+interface Props {
+  screens: {
+    file: string;
+    title: string;
+    alt: string;
+    width: number;
+    height: number;
+  }[];
+  caption: string;
+  landscape: boolean;
+}
+const { screens, caption, landscape } = Astro.props;
+---
+
+<section
+  class:list={['gallery', { landscape }]}
+  aria-labelledby="gallery-title"
+>
+  <div class="bar">
+    <h2 id="gallery-title">Gallery</h2>
+    <div class="controls" hidden>
+      <span role="status"></span>
+      <button aria-label="Previous screenshots">←</button>
+      <button aria-label="Next screenshots">→</button>
+    </div>
+  </div>
+  <p>{caption}</p>
+  <div class="track">
+    {screens.map(({ file, title, alt, width, height }) => (
+      <a href={'/apps/' + file} data-title={title}>
+        <div class="frame">
+          <img
+            src={'/apps/' + file}
+            alt={alt}
+            width={width}
+            height={height}
+            loading="lazy"
+          />
+        </div>
+        <strong>
+          {title} <span aria-hidden="true">⤢</span>
+        </strong>
+      </a>
+    ))}
+  </div>
+  <dialog aria-label="Screenshot viewer">
+    <div class="bar">
+      <strong aria-live="polite"></strong>
+      <button aria-label="Close viewer" autofocus>
+        ×
+      </button>
+    </div>
+    <div class="large"></div>
+    <div class="bar">
+      <button aria-label="Previous image">←</button>
+      <a class="link" href={'/apps/' + screens[0].file}>
+        Full size ↗
+      </a>
+      <button aria-label="Next image">→</button>
+    </div>
+  </dialog>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const track = gallery.querySelector<HTMLElement>('.track')!;
+  const items = Array.from(track.querySelectorAll('a'));
+  const controls = gallery.querySelector<HTMLElement>('.controls')!;
+  const [prev, next] = controls.querySelectorAll('button');
+  controls.hidden = false;
+  function step() {
+    return items[1].offsetLeft - items[0].offsetLeft;
+  }
+  function update() {
+    const start = Math.round(track.scrollLeft / step());
+    const count = Math.round(track.clientWidth / step());
+    controls.querySelector('span')!.textContent =
+      start +
+      1 +
+      (count > 1 ? '–' + Math.min(start + count, items.length) : '') +
+      ' / ' +
+      items.length;
+    prev.disabled = start === 0;
+    next.disabled = start + count >= items.length;
+  }
+  track.addEventListener('scroll', update);
+  new ResizeObserver(update).observe(track);
+  prev.onclick = () => track.scrollBy({ left: -step() });
+  next.onclick = () => track.scrollBy({ left: step() });
+  const dialog = gallery.querySelector('dialog')!;
+  const [close, back, forward] = dialog.querySelectorAll('button');
+  let index = 0;
+  function show(i: number) {
+    index = (i + items.length) % items.length;
+    const item = items[index];
+    const img = item.querySelector('img')!.cloneNode() as HTMLImageElement;
+    img.loading = 'eager';
+    dialog.querySelector('.large')!.replaceChildren(img);
+    dialog.querySelector('strong')!.textContent =
+      `${index + 1} / ${items.length} · ${item.dataset.title}`;
+    dialog.querySelector('a')!.href = item.href;
+    if (!dialog.open) dialog.showModal();
+  }
+  for (const link of [
+    ...items,
+    ...document.querySelectorAll<HTMLAnchorElement>('.screens a'),
+  ]) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.onclick = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(items.findIndex((item) => item.href === link.href));
+    };
+  }
+  close.onclick = () => dialog.close();
+  back.onclick = () => show(index - 1);
+  forward.onclick = () => show(index + 1);
+  gallery.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const direction = e.key === 'ArrowRight' ? 1 : -1;
+    if (dialog.open) show(index + direction);
+    else if (track.contains(e.target as Node))
+      items[items.indexOf(e.target as HTMLAnchorElement) + direction]?.focus();
+    else track.scrollBy({ left: direction * step() });
+  });
+</script>
+<style>
+  .gallery {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 36px;
+    --columns: 3;
+  }
+  .landscape {
+    --columns: 2;
+  }
+  .bar,
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar {
+    justify-content: space-between;
+  }
+  .controls span {
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    margin-right: 6px;
+  }
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 21px;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  p {
+    margin: 4px 0 18px;
+    font-size: 14px;
+  }
+  .track {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 18px;
+    grid-auto-columns: calc((100% + 18px) / var(--columns) - 18px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track a {
+    scroll-snap-align: start;
+    outline-offset: -4px;
+    border-radius: 18px;
+    cursor: zoom-in;
+  }
+  .frame {
+    display: grid;
+    place-items: center;
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .frame img {
+    width: auto;
+    height: auto;
+    max-height: min(47vh, 390px);
+    max-width: 100%;
+    box-shadow: 0 6px 18px #08193120;
+    border-radius: 15px;
+  }
+  .landscape img {
+    border-radius: 7px;
+    width: 100%;
+    max-height: none;
+  }
+  .track strong {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 6px;
+  }
+  .track span {
+    color: var(--accent);
+  }
+  dialog {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: 20px;
+    padding: 14px 18px;
+    max-width: 95vw;
+    max-height: 96dvh;
+  }
+  dialog::backdrop {
+    background: #050b17cc;
+  }
+  dialog button {
+    flex: none;
+  }
+  .large {
+    margin: 10px auto;
+  }
+  .large img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(94dvh - 160px);
+    margin: auto;
+    border-radius: 8px;
+  }
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+  @media (max-width: 760px) {
+    .gallery {
+      --columns: 1;
+    }
+    .landscape .frame {
+      padding: 10px;
+    }
+    .controls:not([hidden]) {
+      gap: 5px;
+    }
+    .frame img {
+      max-height: 52dvh;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

@@ -9,7 +9,7 @@ const { heading: Heading = 'h2' } = Astro.props;
 
 <div class="grid">
   {projects
-    .filter(({ id }) => id !== 'kiosk')
+    .filter((project) => 'company' in project && project.id !== 'kiosk')
     .map(({ name, id, summary, tech }) => (
       <a class="card" href={'/work/' + id + '/'}>
         <Device id={id} />

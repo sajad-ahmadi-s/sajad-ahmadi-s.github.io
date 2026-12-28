@@ -1,4 +1,6 @@
 ---
+import { projects } from '../../portfolio';
+import Device from '../../components/Device.astro';
 import Site from '../../layouts/Site.astro';
 import Projects from '../../components/Projects.astro';
 import ReleaseGallery from '../../components/ReleaseGallery.astro';
@@ -7,12 +9,42 @@ import ReleaseGallery from '../../components/ReleaseGallery.astro';
 <Site
   title="Selected work"
   label="Portfolio / 01"
-  description="Three projects from my work in dental care and diabetes management."
+  description="Mobile case studies in healthcare and personal Flutter projects in messaging and reusable UI components."
 >
   <h1>Selected work</h1>
   <p class="lead">
-    Three projects from my work in dental care and diabetes management.
+    My work in dental care and diabetes management, plus two personal Flutter
+    projects.
   </p>
   <Projects />
+  <section>
+    <h2>Personal projects</h2>
+    <div class="personal grid">
+      {projects
+        .filter((project) => 'platforms' in project)
+        .map((project) => (
+          <a class="card" href={`/work/${project.id}/`}>
+            <Device id={project.id} />
+            <h3 class="subheading">{project.name} →</h3>
+            <p>{project.summary}</p>
+            <span class="caption">{project.caption}</span>
+          </a>
+        ))}
+    </div>
+  </section>
   <ReleaseGallery />
 </Site>
+
+<style>
+  section {
+    margin-top: 48px;
+  }
+  .personal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 26px;
+  }
+  .caption {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

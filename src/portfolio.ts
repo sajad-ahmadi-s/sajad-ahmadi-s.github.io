@@ -1,8 +1,91 @@
+const kitSource = 'https://github.com/sajad-ahmadi-s/ui_kit';
+const phoneGallery = [
+  {
+    file: 'tsuishin-thread.webp',
+    title: 'Conversation',
+    alt: 'A Kyoto itinerary in the light Paper theme',
+  },
+  {
+    file: 'tsuishin-dark.webp',
+    title: 'Dark mode',
+    alt: 'The same conversation in the dark theme',
+  },
+  {
+    file: 'tsuishin-actions.webp',
+    title: 'Message actions',
+    alt: 'Quick reactions and the reply, copy, forward and pin menu',
+  },
+  {
+    file: 'tsuishin-search.webp',
+    title: 'Search history',
+    alt: 'Three messages matching Kyoto in a conversation with Aya',
+  },
+  {
+    file: 'tsuishin-match.webp',
+    title: 'Jump to a match',
+    alt: 'The selected Kyoto Station message highlighted in context',
+  },
+  {
+    file: 'tsuishin-emoji.webp',
+    title: 'Emoji picker',
+    alt: 'Searchable emoji grid below a selected message',
+  },
+  {
+    file: 'tsuishin-themes.webp',
+    title: 'Choose a theme',
+    alt: 'Theme list with a preview of incoming and outgoing messages',
+  },
+  {
+    file: 'tsuishin-signin.webp',
+    title: 'Sign in',
+    alt: 'Login form with the Tsuishin calligraphy and mountain artwork',
+  },
+].map((screen) => ({ ...screen, width: 900, height: 1957 }));
+
+const kitGallery = [
+  {
+    file: 'ui-kit-gallery.webp',
+    title: 'Gallery overview',
+    alt: 'Flutter component gallery with theme and text direction controls',
+  },
+  {
+    file: 'ui-kit-controls.webp',
+    title: 'Buttons and states',
+    alt: 'Action buttons, segmented controls and badges in Midnight',
+  },
+  {
+    file: 'ui-kit-colors.webp',
+    title: 'Color tokens',
+    alt: 'Paper swatches for surfaces, text and feedback states',
+  },
+  {
+    file: 'ui-kit-type.webp',
+    title: 'Typography',
+    alt: 'Type scale from display to body text in Paper',
+  },
+  {
+    file: 'ui-kit-inputs.webp',
+    title: 'Form controls',
+    alt: 'Search, password, selection and slider controls in Paper',
+  },
+  {
+    file: 'ui-kit-icons.webp',
+    title: 'Animated icons',
+    alt: 'Midnight gallery with reversible icon examples above the static icon grid',
+  },
+].map((screen) => ({ ...screen, width: 1600, height: 1025 }));
+
+const tsuishinSource = 'https://github.com/sajad-ahmadi-s/tsuishin';
+
 export const projects = [
   {
     id: 'chairside',
-    store:
-      'https://apps.apple.com/us/app/elva-chairside-dental-notes/id6777643455?platform=ipad',
+    link: {
+      label: 'App Store',
+      href: 'https://apps.apple.com/us/app/elva-chairside-dental-notes/id6777643455?platform=ipad',
+    },
+    caption: 'iPad screenshot',
+    prototype: 'https://chairside.elva.ai/voice-recording/',
     name: 'Elva Chairside',
     summary: 'Visit recording and transcription',
     company: 'Elva AI',
@@ -23,8 +106,25 @@ export const projects = [
   },
   {
     id: 'elva',
-    store:
-      'https://apps.apple.com/us/app/elva-dental-office-assistant/id6754454737',
+    link: {
+      label: 'App Store',
+      href: 'https://apps.apple.com/us/app/elva-dental-office-assistant/id6754454737',
+    },
+    caption: 'iPhone screenshots',
+    screens: [
+      {
+        file: 'elva-ai.jpg',
+        alt: 'Elva AI assistant with suggested practice questions',
+        width: 1290,
+        height: 2796,
+      },
+      {
+        file: 'elva-messages.jpg',
+        alt: 'Elva patient text message inbox',
+        width: 1290,
+        height: 2796,
+      },
+    ],
     name: 'Elva',
     summary: 'AI assistant and patient messaging',
     company: 'Elva AI',
@@ -45,8 +145,25 @@ export const projects = [
   },
   {
     id: 'drh',
-    store:
-      'https://play.google.com/store/apps/details?id=university.mydiet.com.mydiet',
+    link: {
+      label: 'Google Play',
+      href: 'https://play.google.com/store/apps/details?id=university.mydiet.com.mydiet',
+    },
+    caption: 'Android screenshots',
+    screens: [
+      {
+        file: 'drh-glucose.png',
+        alt: 'Dr. H glucose dashboard with a daily glucose chart',
+        width: 1080,
+        height: 1920,
+      },
+      {
+        file: 'drh-meals.png',
+        alt: 'Dr. H meal journal with daily nutrition totals',
+        width: 1080,
+        height: 1920,
+      },
+    ],
     name: 'Dr. H',
     summary: 'Diabetes tracking and meal planning',
     company: 'Arsam Vandad',
@@ -67,8 +184,11 @@ export const projects = [
   },
   {
     id: 'kiosk',
-    store:
-      'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
+    link: {
+      label: 'App Store',
+      href: 'https://apps.apple.com/us/app/elva-kiosk-patient-check-in/id6754609710?platform=ipad',
+    },
+    caption: 'iPad screenshot',
     name: 'Elva Kiosk',
     summary: 'Multilingual patient check-in',
     company: 'Elva AI',
@@ -87,7 +207,64 @@ export const projects = [
       'Patients can follow check-in instructions in their language and scan insurance details on the same iPad. The scanner can fill in text they would otherwise have to type.',
     tech: 'Flutter · Localization · OCR',
   },
+  {
+    id: 'tsuishin',
+    name: 'Tsuishin (追伸)',
+    summary: 'Messaging with offline reading and conversation search',
+    role: 'Personal project',
+    platforms: 'iOS and Android',
+    tech: 'Flutter · Drift · Supabase',
+    link: { label: 'View source', href: tsuishinSource },
+    demo: tsuishinSource + '#try-the-demo',
+    caption: 'iPhone simulator · Fictional demo data',
+    screens: phoneGallery.slice(0, 2),
+    gallery: phoneGallery,
+    kitSource,
+    outcome:
+      'I designed and built a Flutter messenger for iOS and Android. You can search cached messages offline and jump straight to a match with the surrounding conversation in view. Production deployment is pending.',
+    challenge:
+      'A long conversation should open quickly, even on a slow connection. When I jump to an old search result, I want to keep my place as earlier messages load above it.',
+    contributions: [
+      'I use Drift to cache up to 1,000 confirmed messages per conversation, isolated by account. I show saved messages first and flag them while the app checks for updates.',
+      'I built bidirectional pagination around the selected message. Its ID anchors the view while pages load on either side of its sequence number.',
+      'I use Supabase Realtime events to trigger a refresh. I merge the server response with the messages already on screen and ignore late results from an earlier jump.',
+    ],
+    topic: 'What happens if I choose a second result?',
+    perspective:
+      'Each jump outside the loaded history gets a revision number. If I tap a different result while the first request is in flight, the first response can no longer move the conversation back.',
+    kit: 'I use my shared Flutter UI Kit for the light and dark Paper themes. I added accessible labels to the editing controls and carried the Paper colors into the photo editors for chat attachments and avatars. Both use pro_image_editor as the editing engine.',
+  },
+  {
+    id: 'ui-kit',
+    name: 'UI Kit',
+    summary: 'Reusable Flutter controls, theme tokens and animated icons',
+    role: 'Personal project',
+    platforms: 'Flutter package',
+    tech: 'Flutter · Dart · Widget testing',
+    link: { label: 'View source', href: kitSource },
+    caption: 'Flutter web gallery · Chrome',
+    screens: kitGallery.slice(0, 1),
+    gallery: kitGallery,
+    outcome:
+      'I built a shared Flutter library for the controls I use in Tsuishin. I can try them in a web and macOS gallery before putting them into a conversation or a settings screen.',
+    challenge:
+      'A search button needs to look at home in every theme. It also needs to announce the right action to a screen reader, even when its icon changes mid-animation.',
+    contributions: [
+      'I defined tokens for color, typography and motion so an app can supply its own palette without rewriting each control.',
+      'I built ten animated icons that can reverse direction mid-transition and respect reduced motion preferences.',
+      'I added gallery controls for switching themes and text direction so I can compare the same widgets side by side.',
+    ],
+    topic: 'Who owns the action?',
+    perspective:
+      'I keep the tap handler and accessible label on the button. The icon only needs the current state. That lets me reuse the same search-to-close transition in different apps while each app decides what closing search does.',
+  },
 ] as const;
+export function screenPreview(file: string) {
+  return file.endsWith('.webp')
+    ? `/apps/${file}`
+    : `/previews/${file.split('.')[0]}.webp`;
+}
+
 export const languages =
   'English (professional working proficiency) · Japanese (studying toward JLPT N4)';
 export const jobs = [

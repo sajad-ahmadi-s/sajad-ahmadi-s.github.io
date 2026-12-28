@@ -2,7 +2,8 @@
 import { articles } from '../../engineering';
 import Site from '../../layouts/Site.astro';
 import Device from '../../components/Device.astro';
-import { projects } from '../../portfolio';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import { projects, screenPreview } from '../../portfolio';
 export function getStaticPaths() {
   return projects.map((project, i) => ({
     params: { id: project.id },
@@ -15,16 +16,6 @@ export function getStaticPaths() {
 }
 const { project, next, number } = Astro.props;
 const article = articles.find((item) => item.project === project.id);
-const elva = project.id === 'elva';
-const screens = elva
-  ? [
-      ['elva-ai.jpg', 'Elva AI assistant with suggested practice questions'],
-      ['elva-messages.jpg', 'Elva patient text message inbox'],
-    ]
-  : [
-      ['drh-glucose.png', 'Dr. H glucose dashboard with a daily glucose chart'],
-      ['drh-meals.png', 'Dr. H meal journal with daily nutrition totals'],
-    ];
 ---
 
 <Site title={project.name} description={project.outcome}>
@@ -41,7 +32,8 @@ const screens = elva
         <div>
           <dt>Role</dt>
           <dd>
-            {project.role} · {project.company}
+            {project.role} ·{' '}
+            {'company' in project ? project.company : project.platforms}
           </dd>
         </div>
         <div>
@@ -51,56 +43,43 @@ const screens = elva
       </dl>
     </div>
     <div>
-      {project.id === 'drh' || elva ? (
-        <>
-          <div class="screens">
-            {screens.map(([file, alt]) => (
-              <a href={`/apps/${file}`}>
-                <img
-                  src={`/previews/${file.split('.')[0]}.webp`}
-                  width={elva ? 1290 : 1080}
-                  height={elva ? 2796 : 1920}
-                  alt={alt}
-                />
-              </a>
-            ))}
-          </div>
-          <p class="caption">
-            {elva ? 'iPhone' : 'Android'} screenshots ·{' '}
-            <a class="link" href={project.store}>
-              {elva ? 'App Store' : 'Google Play'} ↗
+      {'screens' in project ? (
+        <div class="screens">
+          {project.screens.map(({ file, alt, width, height }) => (
+            <a href={`/apps/${file}`}>
+              <img
+                src={screenPreview(file)}
+                width={width}
+                height={height}
+                alt={alt}
+              />
             </a>
-          </p>
-        </>
+          ))}
+        </div>
       ) : (
-        <>
-          <a
-            class="screenshot"
-            href={`/apps/${project.id}.jpg`}
-            aria-label={`Open full-size ${project.name} iPad screenshot`}
-          >
-            <Device id={project.id} />
-          </a>
-          <p class="caption">
-            iPad screenshot ·{' '}
-            <a class="link" href={project.store}>
-              App Store ↗
-            </a>
-            {project.id === 'chairside' && (
-              <>
-                {' '}
-                ·{' '}
-                <a
-                  class="link"
-                  href="https://chairside.elva.ai/voice-recording/"
-                >
-                  Try recording prototype ↗
-                </a>
-              </>
-            )}
-          </p>
-        </>
+        <a
+          class="screenshot"
+          href={`/apps/${project.id}.jpg`}
+          aria-label={`Open full-size ${project.name} iPad screenshot`}
+        >
+          <Device id={project.id} />
+        </a>
       )}
+      <p class="caption">
+        {project.caption} ·{' '}
+        <a class="link" href={project.link.href}>
+          {project.link.label} ↗
+        </a>
+        {'prototype' in project && (
+          <>
+            {' '}
+            ·{' '}
+            <a class="link" href={project.prototype}>
+              Try recording prototype ↗
+            </a>
+          </>
+        )}
+      </p>
     </div>
   </div>
   <section class="row">
@@ -127,6 +106,36 @@ const screens = elva
       )}
     </div>
   </section>
+  {'kit' in project && (
+    <section class="row">
+      <h2 class="subheading">
+        <a class="link" href={project.kitSource}>
+          UI Kit ↗
+        </a>
+      </h2>
+      <p>{project.kit}</p>
+    </section>
+  )}
+  {'demo' in project && (
+    <section class="row">
+      <h2 class="subheading">Try the demo</h2>
+      <p>
+        Follow the{' '}
+        <a class="link" href={project.demo}>
+          README demo instructions ↗
+        </a>{' '}
+        to run the app locally without Supabase or Firebase credentials. Demo
+        data resets on restart.
+      </p>
+    </section>
+  )}
+  {'gallery' in project && (
+    <ProjectGallery
+      screens={project.gallery}
+      landscape={project.id === 'ui-kit'}
+      caption={project.caption}
+    />
+  )}
   <div class="next">
     <a class="link" href="/experience/">
       View experience →
@@ -201,8 +210,14 @@ const screens = elva
     justify-content: center;
     gap: 4%;
   }
+  .caption a {
+    white-space: nowrap;
+  }
   .screens a {
     width: min(48%, 210px);
+  }
+  .screens a:only-child {
+    width: 100%;
   }
   .screens img {
     display: block;

@@ -1,11 +1,12 @@
 ---
 import Tablet from './Tablet.astro';
-import type { projects } from '../portfolio';
+import { projects, screenPreview } from '../portfolio';
 interface Props {
   id: (typeof projects)[number]['id'];
   hero?: boolean;
 }
 const { id, hero } = Astro.props;
+const project = projects.find((item) => item.id === id)!;
 ---
 
 <div aria-hidden="true" class:list={['art', id]}>
@@ -23,25 +24,40 @@ const { id, hero } = Astro.props;
       <Tablet id="kiosk" back />
     </>
   )}
-  {id === 'drh' || id === 'elva' ? (
+  {project.id === 'ui-kit' ? (
+    <img
+      class="catalog"
+      src={screenPreview(project.screens[0].file)}
+      width="1600"
+      height="1025"
+      alt=""
+      loading="lazy"
+    />
+  ) : 'screens' in project ? (
     <div class="screens">
-      {(id === 'elva'
-        ? ['elva-ai.jpg', 'elva-messages.jpg']
-        : ['drh-glucose.png', 'drh-meals.png']
-      ).map((file) => (
-        <img
-          src={`/previews/${file.split('.')[0]}.webp`}
-          alt=""
-          loading="lazy"
-        />
+      {project.screens.map(({ file }) => (
+        <img src={screenPreview(file)} alt="" loading="lazy" />
       ))}
     </div>
   ) : (
-    <Tablet id={id} />
+    <Tablet id={project.id} />
   )}
 </div>
 
 <style>
+  .ui-kit {
+    background: linear-gradient(135deg, #ece6ff, #a39ae9);
+  }
+  .catalog {
+    width: min(82%, 304px);
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px #0b214d33;
+    transform: rotate(-4deg);
+  }
+  .tsuishin {
+    background: linear-gradient(135deg, #ffefd9, #d9b59b);
+  }
   .screens {
     position: absolute;
     inset: 8% 0;

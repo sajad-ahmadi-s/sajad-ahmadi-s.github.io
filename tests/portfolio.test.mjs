@@ -16,6 +16,8 @@ const routes = [
   '/work/kiosk/',
   '/work/elva/',
   '/work/drh/',
+  '/work/tsuishin/',
+  '/work/ui-kit/',
 ];
 const read = (path) => readFileSync('dist' + path, 'utf8');
 const sitemap = read('/sitemap-0.xml');
@@ -54,10 +56,12 @@ test('project cards follow the section heading level', () => {
   ]) {
     const cards =
       read(route + 'index.html').match(/<a class="card".*?<\/a>/gs) ?? [];
-    assert.equal(cards.length, 3);
+    assert.equal(cards.length, route === '/work/' ? 5 : 3);
     assert.ok(cards.some((card) => card.includes('href="/work/elva/"')));
     assert.ok(!cards.some((card) => card.includes('/work/kiosk/')));
-    for (const card of cards) assert.ok(card.includes('<h' + level + ' '));
+    for (const card of cards.slice(0, 3))
+      assert.ok(card.includes('<h' + level + ' '));
+    for (const card of cards.slice(3)) assert.ok(card.includes('<h3 '));
   }
 });
 
@@ -108,7 +112,11 @@ test('each case study identifies the role, work, and engineering decision', () =
     const html = read(route + 'index.html');
     assert.match(
       html,
-      /<dd[^>]*>Lead Developer · (Elva AI|Arsam Vandad)<\/dd>/,
+      route === '/work/tsuishin/'
+        ? /<dd[^>]*>Personal project · iOS and Android<\/dd>/
+        : route === '/work/ui-kit/'
+          ? /<dd[^>]*>Personal project · Flutter package<\/dd>/
+          : /<dd[^>]*>Lead Developer · (Elva AI|Arsam Vandad)<\/dd>/,
     );
     assert.match(html, /<h2[^>]*>The challenge<\/h2>/);
     assert.match(html, /<h2[^>]*>My contribution<\/h2>/);
@@ -197,12 +205,12 @@ test('inline portfolio images use generated WebP files', () => {
     for (const [, src] of read(path + 'index.html').matchAll(
       /<img\b[^>]*src="([^"]+)"/g,
     )) {
-      assert.match(src, /^\/previews\/.+\.webp$/);
+      assert.match(src, /^\/(previews|apps)\/.+\.webp$/);
       assert.equal(readFileSync('dist' + src).toString('ascii', 8, 12), 'WEBP');
       files.add(src);
     }
   }
-  assert.equal(files.size, 12);
+  assert.equal(files.size, 26);
   assert.ok(
     read('/index.html').includes(
       'download="Sajad-Ahmadi-Senior-Mobile-Engineer-Resume.pdf"',
@@ -243,4 +251,57 @@ test('published qualifications and employment dates match across pages', () => {
     resume,
     /Open to remote work and relocation with visa sponsorship/,
   );
+});
+
+test('personal projects have distinct artwork, navigation and source links', () => {
+  const work = read('/work/index.html');
+  const page = read('/work/tsuishin/index.html');
+  const source = 'https://github.com/sajad-ahmadi-s/tsuishin';
+  for (const html of [work, page]) {
+    assert.ok(html.includes('Tsuishin (追伸)'));
+    assert.ok(html.includes('iPhone simulator · Fictional demo data'));
+    assert.doesNotMatch(html, /concept mockups/i);
+    for (const screen of ['dark', 'thread'])
+      assert.ok(html.includes('src="/apps/tsuishin-' + screen + '.webp"'));
+  }
+  assert.ok(work.includes('src="/apps/ui-kit-gallery.webp"'));
+  assert.ok(work.includes('href="/work/tsuishin/"'));
+  assert.ok(page.includes('href="' + source + '"'));
+  assert.ok(page.includes('href="' + source + '#try-the-demo"'));
+  assert.match(page, /Production deployment is pending/);
+  assert.match(page, /pro_image_editor/);
+  assert.doesNotMatch(
+    page,
+    /App Store|Google Play|apps\.apple\.com|play\.google\.com|cafebazaar\.ir|src="\/(?:apps|previews)\/(?!tsuishin-)/,
+  );
+  assert.ok(read('/work/kiosk/index.html').includes('href="/work/tsuishin/"'));
+  assert.ok(page.includes('href="/work/ui-kit/"'));
+  const kit = read('/work/ui-kit/index.html');
+  assert.ok(kit.includes('href="/work/chairside/"'));
+  assert.ok(work.includes('href="/work/ui-kit/"'));
+  for (const html of [kit, page])
+    assert.ok(html.includes('href="https://github.com/sajad-ahmadi-s/ui_kit"'));
+  assert.doesNotMatch(kit, /App Store|Google Play|src="\/apps\/(?!ui-kit-)/);
+  for (const path of ['/', '/resume/', '/experience/'])
+    assert.doesNotMatch(read(path + 'index.html'), /Tsuishin/);
+});
+
+test('project galleries have distinct full-size links and labeled screenshots', () => {
+  for (const [id, count] of [
+    ['tsuishin', 8],
+    ['ui-kit', 6],
+  ]) {
+    const html = read('/work/' + id + '/index.html');
+    const track = html.split('class="track"')[1].split('<dialog')[0];
+    const links = Array.from(
+      track.matchAll(/href="([^"]+)"/g),
+      (match) => match[1],
+    );
+    assert.equal(new Set(links).size, count);
+    for (const href of links) {
+      assert.ok(href.startsWith('/apps/' + id + '-'));
+      assert.ok(track.includes('src="' + href + '"'));
+    }
+    assert.equal(track.match(/alt="[^"]+"/g)?.length, count);
+  }
 });

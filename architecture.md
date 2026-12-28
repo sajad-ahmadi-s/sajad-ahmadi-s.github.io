@@ -1,6 +1,6 @@
 # Portfolio architecture
 
-Astro builds thirteen public pages and a static 404.html with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
+Astro builds fifteen public pages and a static 404.html with strict TypeScript. GitHub Pages serves the contents of dist/ at the root of https://sajad-ahmadi-s.github.io/. The site has no server runtime or external data source.
 
 ## Content and routes
 
@@ -9,6 +9,8 @@ Astro builds thirteen public pages and a static 404.html with strict TypeScript.
 - src/pages/ defines the home, experience, engineering, about, contact, résumé, and work pages. The work/[id].astro route builds one page per project and cycles to the next project in source order.
 - The home page maps the prototype’s legacy fragments to static routes. Extend this mapping when migrating another fragment. Keep project IDs stable.
 - src/components/ shares project links, timeline entries, actions, releases, and decorative illustrations. The Dr. H case study shows the glucose dashboard and meal journal from Google Play. The landscape iPad images in public/apps/ are the recording and check-in screenshots from the Apple listings linked in src/portfolio.ts. Tablet.astro frames their screen area with CSS. Check the crop when updating either image. Selected Work features Chairside, Elva and Dr. H. Kiosk remains in the homepage hero and has its own case study. Elva uses iPhone screenshots from the App Store. ReleaseGallery.astro links other releases to their store listings and full-size images.
+
+The Work index groups the Tsuishin and UI Kit case studies under Personal projects, separate from employment and public releases. Their gallery records supply the featured screens and full-size links. ProjectGallery.astro adds swipe scrolling, keyboard controls and a native dialog to ordinary image links. The optimized WebP files in public/apps/ come from the iPhone simulator demo with fictional messages and the Flutter web gallery in Chrome. Keep the demo label visible.
 
 ## Rendering and accessibility
 
