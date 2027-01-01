@@ -116,6 +116,12 @@ const article = articles.find((item) => item.project === project.id);
       <p>{project.kit}</p>
     </section>
   )}
+  {'backendSource' in project && (
+    <section class="row">
+      <h2 class="subheading">Backend</h2>
+      <p>Explore the <a class="link" href={project.backendSource}>Go API and PostgreSQL backend ↗</a>, including its API contract and integration tests.</p>
+    </section>
+  )}
   {'demo' in project && (
     <section class="row">
       <h2 class="subheading">Try the demo</h2>
@@ -124,8 +130,7 @@ const article = articles.find((item) => item.project === project.id);
         <a class="link" href={project.demo}>
           README demo instructions ↗
         </a>{' '}
-        to run the app locally without Supabase or Firebase credentials. Demo
-        data resets on restart.
+        {'demoDescription' in project ? project.demoDescription : 'to run the app locally without Supabase or Firebase credentials. Demo data resets on restart.'}
       </p>
     </section>
   )}

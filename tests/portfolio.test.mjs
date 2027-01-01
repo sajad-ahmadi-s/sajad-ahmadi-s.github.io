@@ -18,6 +18,7 @@ const routes = [
   '/work/drh/',
   '/work/tsuishin/',
   '/work/ui-kit/',
+  '/work/manabi/',
 ];
 const read = (path) => readFileSync('dist' + path, 'utf8');
 const sitemap = read('/sitemap-0.xml');
@@ -56,7 +57,7 @@ test('project cards follow the section heading level', () => {
   ]) {
     const cards =
       read(route + 'index.html').match(/<a class="card".*?<\/a>/gs) ?? [];
-    assert.equal(cards.length, route === '/work/' ? 5 : 3);
+    assert.equal(cards.length, route === '/work/' ? 6 : 3);
     assert.ok(cards.some((card) => card.includes('href="/work/elva/"')));
     assert.ok(!cards.some((card) => card.includes('/work/kiosk/')));
     for (const card of cards.slice(0, 3))
@@ -114,6 +115,8 @@ test('each case study identifies the role, work, and engineering decision', () =
       html,
       route === '/work/tsuishin/'
         ? /<dd[^>]*>Personal project · iOS and Android<\/dd>/
+        : route === '/work/manabi/'
+          ? /<dd[^>]*>Personal project · iOS, Android and Web<\/dd>/
         : route === '/work/ui-kit/'
           ? /<dd[^>]*>Personal project · Flutter package<\/dd>/
           : /<dd[^>]*>Lead Developer · (Elva AI|Arsam Vandad)<\/dd>/,
@@ -210,7 +213,7 @@ test('inline portfolio images use generated WebP files', () => {
       files.add(src);
     }
   }
-  assert.equal(files.size, 26);
+  assert.equal(files.size, 32);
   assert.ok(
     read('/index.html').includes(
       'download="Sajad-Ahmadi-Senior-Mobile-Engineer-Resume.pdf"',
@@ -277,7 +280,7 @@ test('personal projects have distinct artwork, navigation and source links', () 
   assert.ok(read('/work/kiosk/index.html').includes('href="/work/tsuishin/"'));
   assert.ok(page.includes('href="/work/ui-kit/"'));
   const kit = read('/work/ui-kit/index.html');
-  assert.ok(kit.includes('href="/work/chairside/"'));
+  assert.ok(kit.includes('href="/work/manabi/"'));
   assert.ok(work.includes('href="/work/ui-kit/"'));
   for (const html of [kit, page])
     assert.ok(html.includes('href="https://github.com/sajad-ahmadi-s/ui_kit"'));
@@ -290,6 +293,7 @@ test('project galleries have distinct full-size links and labeled screenshots', 
   for (const [id, count] of [
     ['tsuishin', 8],
     ['ui-kit', 6],
+    ['manabi', 6],
   ]) {
     const html = read('/work/' + id + '/index.html');
     const track = html.split('class="track"')[1].split('<dialog')[0];
@@ -304,4 +308,15 @@ test('project galleries have distinct full-size links and labeled screenshots', 
     }
     assert.equal(track.match(/alt="[^"]+"/g)?.length, count);
   }
+});
+
+
+test('Manabi showcases the app, backend and local demo', () => {
+  const page = read('/work/manabi/index.html');
+  assert.ok(read('/work/index.html').includes('href="/work/manabi/"'));
+  assert.ok(page.includes('https://github.com/sajad-ahmadi-s/manabi-backend'));
+  assert.ok(page.includes('https://github.com/sajad-ahmadi-s/manabi/blob/main/DEMO.md'));
+  assert.match(page, /simulated/);
+  assert.match(page, /Production deployment is pending/);
+  assert.doesNotMatch(page, /App Store|Google Play/);
 });

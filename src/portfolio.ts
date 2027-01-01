@@ -75,6 +75,15 @@ const kitGallery = [
   },
 ].map((screen) => ({ ...screen, width: 1600, height: 1025 }));
 
+const manabiGallery = [
+  { file: 'manabi-organizer.webp', title: 'Organizer dashboard', alt: 'Organizer dashboard with fictional classroom exams', width: 1206, height: 2622 },
+  { file: 'manabi-student.webp', title: 'Student dashboard', alt: 'Student dashboard with sample exams', width: 1206, height: 2622 },
+  { file: 'manabi-create-exam.webp', title: 'Create an exam', alt: 'Exam creation with question and scoring options', width: 1206, height: 2622 },
+  { file: 'manabi-marking.webp', title: 'Mark written work', alt: 'An organizer reviews a sample written answer', width: 1206, height: 2622 },
+  { file: 'manabi-persian-settings.webp', title: 'Persian and dark mode', alt: 'Persian settings in dark mode with enlarged text', width: 1206, height: 2622 },
+  { file: 'manabi-web-dark.webp', title: 'Web dashboard', alt: 'Organizer dashboard in the web layout and dark mode', width: 1440, height: 857 },
+];
+
 const tsuishinSource = 'https://github.com/sajad-ahmadi-s/tsuishin';
 
 export const projects = [
@@ -257,6 +266,32 @@ export const projects = [
     topic: 'Who owns the action?',
     perspective:
       'I keep the tap handler and accessible label on the button. The icon only needs the current state. That lets me reuse the same search-to-close transition in different apps while each app decides what closing search does.',
+  },
+  {
+    id: 'manabi',
+    name: 'Manabi (学び)',
+    summary: 'Exam creation, participation and results',
+    role: 'Personal project',
+    platforms: 'iOS, Android and Web',
+    tech: 'Flutter · Go · PostgreSQL',
+    link: { label: 'View app source', href: 'https://github.com/sajad-ahmadi-s/manabi' },
+    backendSource: 'https://github.com/sajad-ahmadi-s/manabi-backend',
+    demo: 'https://github.com/sajad-ahmadi-s/manabi/blob/main/DEMO.md',
+    demoDescription: 'to explore the offline classroom without an account or backend. The accounts, schedules and classmates are simulated, and changes stay on the device.',
+    caption: 'iPhone simulator and web · Fictional demo data',
+    screens: manabiGallery.slice(0, 2),
+    gallery: manabiGallery,
+    outcome: 'I built an exam platform with a Flutter app and a separate Go backend. Organizers create exams and review results. Students submit multiple-choice answers or images of written work. Production deployment is pending.',
+    challenge: 'An exam must remain understandable across the organizer and student journeys, while saved answers, time limits and result release need consistent handling on the server.',
+    contributions: [
+      'I built exam creation, timed participation, written answer submission, marking and result views for iOS, Android and Web.',
+      'I implemented Go API endpoints backed by PostgreSQL for accounts, exams, attempts, file uploads, marking and results, with a separate staff administration app.',
+      'I added English and Persian interfaces, right-to-left layouts and shared UI Kit components, plus an offline classroom with fictional data.',
+    ],
+    topic: 'How does a student resume an attempt?',
+    perspective: 'The app restores the attempt and its saved answers from the repository. In connected mode, the backend owns the attempt state and deadlines. Database transactions and integration tests exercise concurrent attempts and answer updates.',
+    kitSource,
+    kit: 'Manabi shares the Flutter UI Kit with Tsuishin for controls, themes and motion.',
   },
 ] as const;
 export function screenPreview(file: string) {
